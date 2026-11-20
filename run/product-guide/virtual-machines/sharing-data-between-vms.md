@@ -70,7 +70,7 @@ A **Non-Persistent** drive references an existing `.raw` disk (the *master copy*
 
 Because every Non-Persistent drive references the same master, all VMs that use it stay on one standard image. To update every VM — for example, to apply OS patches or install an application — update the master disk centrally, then restart the VMs. With deduplication, the Non-Persistent drives do not use additional space for the data they share with the master.
 
-To create one, add a drive to a VM, set **Media** to **Non-Persistent**, and select the master disk in **Media File**.
+To create one: add a drive to a VM, set **Media** to **Non-Persistent**, and select the master disk in **Media File**.
 
 {% hint style="warning" %}
 Do not delete the master disk. Every Non-Persistent drive that references it depends on it.
