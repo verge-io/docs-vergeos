@@ -82,7 +82,7 @@ The source file must be [uploaded to the vSAN](../storage/uploading-files-to-vsa
 
 * **Non-Persistent**  
 The drive reverts to the referenced `.raw` file on each boot.  
-Designed for Golden Image / VDI deployments where all updates are made centrally.  
+Use it for VDI, kiosk, lab, and training VMs that must return to a known state on every restart. To update a golden image centrally, create the VMs from a VM recipe; see [Update a Golden Image Centrally with a VM Recipe](sharing-data-between-vms.md#update-a-golden-image-centrally-with-a-vm-recipe).  
 Select the referenced disk in **Media File**.
 
 ### Interface

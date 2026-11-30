@@ -54,7 +54,7 @@ VergeOS gives four methods to share a disk or its data between virtual machines.
 | Method | What it shares | Read/Write semantics | Best for | Limitations |
 |---|---|---|---|---|
 | **Clone Disk** | An independent copy of an existing `.raw` disk, made at drive-creation time | Each VM owns a private read/write copy. Changes are **not** synchronized back to the source or to other clones. | Seeding new VMs from a known-good disk image, handing off a point-in-time dataset to another VM | One-time copy only — not a live sharing mechanism. Clones diverge from the source the moment they are created. Permissions are inherited from the source disk. |
-| **Non-Persistent** | One master `.raw` disk, referenced by a Non-Persistent drive on each VM | Each VM can read and write during its session, but its changes are private to that VM and are **discarded** when the VM restarts. The master disk is not changed. | Golden image and VDI deployments, kiosks, labs, and training VMs that must return to a known state on every restart | Changes do not survive a restart; store user data on a separate persistent disk or a NAS share. The master disk must remain on the system. Update the master centrally rather than in each VM. |
+| **Non-Persistent** | The starting state of one master `.raw` disk, referenced by a Non-Persistent drive on each VM | Each VM can read and write during its session, but its changes are private to that VM and are **discarded** when the VM restarts. The master disk is not changed. Later changes to the master are **not** carried forward to existing Non-Persistent drives. | VDI desktops, kiosks, labs, and training VMs that must return to a known state on every restart. Centrally managed golden images, when the VMs are created from a VM recipe. | Changes do not survive a restart; store user data on a separate persistent disk or a NAS share. The master disk must remain on the system. Adding a Non-Persistent drive to a VM does not let you update it centrally; to make changes once and propagate them to every drive, you must create the VMs from a VM recipe (see [Update a Golden Image Centrally with a VM Recipe](#update-a-golden-image-centrally-with-a-vm-recipe)). |
 | **NAS share (SMB/NFS)** | A NAS volume exposed as a network share and mounted by multiple guests | Concurrent read/write at the **file** level, mediated by the NAS service and the share protocol | Shared application data, file repositories, content libraries, and any workflow where multiple VMs need to read or write the same files | File-level only, not block-level. Network overhead compared to local disk I/O. Concurrency, locking, and performance depend on the protocol and the guest OS. Granular share-level and filesystem-level permissions are available. |
 | **Shared Disk** *(26.2 or later)* | One `.raw` disk attached as a block device to multiple running VMs | Concurrent read/write at the **block** level. The guest cluster coordinates access with SCSI-3 Persistent Reservations. | Guest clusters that need shared block storage, such as Windows Server Failover Clustering and Cluster Shared Volumes (CSV) | The guest must coordinate writes. Set **Shared Disk** when you create the drive; you cannot turn it on later. Interface must be **Virtio-SCSI** or **Virtio-SCSI (Dedicated Controller)**. |
 
@@ -66,9 +66,11 @@ For the step-by-step procedure, see [**Virtual Machine Drives**](vm-drives.md#ad
 
 ## Method 2 — Non-Persistent Disk
 
-A **Non-Persistent** drive references an existing `.raw` disk (the *master copy*, or golden image) instead of copying it. Multiple VMs can each have a Non-Persistent drive that references the same master disk. Each VM boots from the master and can write to its drive as normal during its session, but those writes are kept separate for that VM and are discarded when the VM restarts. On the next boot, the VM starts again from the master copy. VMs do not see each other's changes, and no VM changes the master.
+A **Non-Persistent** drive references an existing `.raw` disk (the *master copy*) instead of copying it. Multiple VMs can each have a Non-Persistent drive that references the same master disk. Like a Clone Disk, each Non-Persistent drive starts with the same content as the master. Each VM can write to its drive as normal during its session, but those writes are kept separate for that VM and are discarded when the VM restarts. On the next boot, the drive reverts to its original state. VMs do not see each other's changes, and no VM changes the master.
 
-Because every Non-Persistent drive references the same master, all VMs that use it stay on one standard image. To update every VM — for example, to apply OS patches or install an application — update the master disk centrally, then restart the VMs. With deduplication, the Non-Persistent drives do not use additional space for the data they share with the master.
+Adding a Non-Persistent drive to a VM does **not** carry forward later changes to the master disk: the drive always reverts to the state it started with. To use a Non-Persistent drive as a centrally managed golden image — where you make changes once, for example to apply OS patches or install an application, and they propagate to every Non-Persistent drive instance — you must create the VMs from a VM recipe. See [Update a Golden Image Centrally with a VM Recipe](#update-a-golden-image-centrally-with-a-vm-recipe).
+
+With deduplication, the Non-Persistent drives do not use additional space for the data they share with the master.
 
 To create one: add a drive to a VM, set **Media** to **Non-Persistent**, and select the master disk in **Media File**.
 
@@ -81,6 +83,24 @@ Any data a user saves to a Non-Persistent drive is lost at restart. Keep data th
 {% endhint %}
 
 For the field details, see [**Virtual Machine Drives**](vm-drives.md#adding-a-drive) and select **Non-Persistent** in the **Media** field. For a step-by-step procedure, see the KB article [Making a Non-Persistent VM](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/virtual-machines/making-a-nonpersistent-vm).
+
+### Update a Golden Image Centrally with a VM Recipe
+
+To update a golden image once and have every VM that uses it receive the changes, create the VMs from a VM recipe and have the recipe create the drive as Non-Persistent. When you create a recipe from a VM, VergeOS creates a hidden `YB_DRIVE_<n>_NONPERSISTENT` question for each of the VM's drives. Set that question's default to **True** and every VM created from the recipe gets the drive as a Non-Persistent drive.
+
+1. Build the base VM with the OS, applications, and configuration you want in the golden image.
+2. Create a VM recipe from the base VM. For details, see [VM Recipes](https://app.gitbook.com/s/sppYQkyIET58BuAo0kqm/automation/vm-recipes).
+   * To name drive questions by the drive's asset instead of its ordinal number (for example, `YB_DRIVE_os_NONPERSISTENT` instead of `YB_DRIVE_1_NONPERSISTENT`), enable **Use Asset for Question Names**.
+3. On the recipe dashboard, click **Questions**, and then open the `YB_DRIVE_<n>_NONPERSISTENT` question for the drive. Its **Type** is **Hidden**. If the question is disabled, select it and click **Enable**.
+4. Set **Default Value** to **True**, and then click **Submit**.
+5. Republish the recipe.
+6. Create VMs from the recipe. On each VM instance, the drive is Non-Persistent.
+
+To update the golden image, make your changes to the drive on the recipe, and then republish the recipe. VM instances created from the recipe receive the drive changes.
+
+{% hint style="warning" %}
+Changes to the golden image reach Non-Persistent drives only on VMs created from the recipe. When you make changes and republish a recipe, remote systems and tenants are notified that an update is available (notification at the top of the VM recipe dashboard and update available checkbox); they must update the recipe to access the changes.
+{% endhint %}
 
 ## Method 3 — NAS Share
 
@@ -111,7 +131,7 @@ For the field details, see [**Virtual Machine Drives**](vm-drives.md#advanced-fi
 - **Use Clone Disk** when a new VM must *start* with a copy of an existing disk and then change independently — for example, to deploy several VMs from the same prepared OS or data disk.
 - **Use Clone Disk** for a one-time data hand-off where the receiving VM must own its copy.
 - **Use Non-Persistent disks** when many VMs must run from the same master image and return to it on every restart — for example, VDI desktops, kiosks, classroom or lab VMs, and test VMs.
-- **Use Non-Persistent disks** when you want to update one master image and have every VM pick up the change at its next restart.
+- **Use Non-Persistent disks created from a VM recipe** when you want to update one golden image and have every VM pick up the change.
 - **Use a NAS share** when two or more VMs need to read or write the *same* files concurrently.
 - **Use a NAS share** for shared application content, team file storage, build artifacts, media libraries, or any workflow where consistency across VMs matters.
 - **Use Shared Disk** when a guest cluster needs the same block device on every node — for example, a Windows Server Failover Clustering quorum disk or CSV volume.
@@ -124,7 +144,7 @@ For the field details, see [**Virtual Machine Drives**](vm-drives.md#advanced-fi
 In short: **Clone Disk for seeding, Non-Persistent for golden images, NAS for file sharing, Shared Disk for guest clusters.** This page covered the four methods to share data between virtual machines in VergeOS:
 
 - **Clone Disk** for independent, point-in-time copies of an existing drive — local block-level I/O, no network overhead, but no synchronization
-- **Non-Persistent disks** for multiple VMs that run from one shared master disk — each VM's changes are private and discarded at restart, and updates are made once to the master
+- **Non-Persistent disks** for multiple VMs that run from one shared master disk — each VM's changes are private and discarded at restart; create the VMs from a VM recipe to update the image centrally
 - **NAS shares** for concurrent, file-level access from multiple VMs over SMB or NFS — with granular access control, at the cost of network overhead
 - **Shared Disk** for concurrent, block-level access from the nodes of a guest cluster — with SCSI-3 Persistent Reservations, where the guest cluster coordinates writes
 

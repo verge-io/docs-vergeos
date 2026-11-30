@@ -54,6 +54,10 @@ This will boot the VM using the non-persistent disk. The disk is fully writable 
 **Do not delete the original disk. It will not take up additional space due to Deduplication.**
 {% endhint %}
 
+{% hint style="info" %}
+A Non-Persistent drive always reverts to its original state; later changes to the original disk are not applied to it. To keep many VMs on a golden image that you can update centrally, create the VMs from a VM recipe. See [Update a Golden Image Centrally with a VM Recipe](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/virtual-machines/sharing-data-between-vms#update-a-golden-image-centrally-with-a-vm-recipe).
+{% endhint %}
+
 ***
 
 {% hint style="info" %}
