@@ -51,7 +51,7 @@ Default: on. Disable to stage a drive without presenting it to the guest.
 
 * **Name**  
 Optional. When omitted, VergeOS names drives `drive_x` in creation order, starting at 0.  
-Give a distinctive name to any drive that must be easy to identify later — Golden Images, shared disks, data volumes.
+Give a distinctive name to any drive that must be easy to identify later — master disks for Non-Persistent drives, golden images, shared disks, data volumes.
 
 * **Read Only**  
 Default: off. Use for drives that must not be modified, such as a restored disk used only to recover data.

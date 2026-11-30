@@ -107,7 +107,7 @@ Drives are added to the VM after creation. From the **VM Dashboard**, click **Dr
 | **CD-ROM**         | Read-only ISO media for OS installation                                       |
 | **Clone Disk**     | Duplicate of an existing `.raw` disk in the same cloud                        |
 | **Import Disk**    | Create from uploaded disk images (`.vmdk`, `.qcow2`, `.vhd`, `.vhdx`, `.raw`) |
-| **Non-Persistent** | Reverts to a golden image on every boot (ideal for VDI)                       |
+| **Non-Persistent** | Reverts to its master disk on every boot (ideal for VDI)                      |
 | **EFI Disk**       | Auto-generated UEFI firmware disk (system-managed)                            |
 
 ### Drive Interface Types
