@@ -48,7 +48,7 @@ he new disk will show a **Media Type** of **Non-Persistent**. Any changes made t
 6. Uncheck the **Enabled** checkbox.
 7. Start the VM by selecting **Power On** from the left-hand menu or clicking the **Play button**:
 
-This will boot the VM using the non-persistent disk. The disk is fully writable during the session, but all changes will be discarded upon reboot, reverting the VM back to its original state.
+This will boot the VM using the non-persistent drive. The drive is fully writable during the session, but all changes will be discarded upon reboot, reverting the VM back to its original state.
 
 {% hint style="warning" %}
 **Do not delete the original disk. It will not take up additional space due to Deduplication.**
