@@ -1,12 +1,12 @@
 ---
 title: "Sharing Data Between Virtual Machines"
-description: "Compare the methods to share disks and data between VMs in VergeOS: Clone Disk, Non-Persistent disks, NAS shares, and Shared Disk (26.2 or later), with guidance on when to use each."
+description: "Compare the methods to share disks and data between VMs in VergeOS: Clone Disk, Non-Persistent drives, NAS shares, and Shared Disk (26.2 or later), with guidance on when to use each."
 semantic_keywords:
   - "share data between VMs VergeOS"
   - "share disk between VMs VergeOS"
   - "shared storage virtual machines"
   - "clone disk vs NAS share vs shared disk"
-  - "non-persistent disk golden image multiple VMs"
+  - "non-persistent drive golden image multiple VMs"
   - "multi-attach disk VergeOS"
   - "shared file system VMs SMB NFS"
 use_cases:
@@ -40,7 +40,7 @@ VergeOS gives four methods to share a disk or its data between virtual machines.
 
 ### What You'll Learn
 
-- The difference between Clone Disk, Non-Persistent disks, NAS shares, and Shared Disk
+- The difference between Clone Disk, Non-Persistent drives, NAS shares, and Shared Disk
 - When to use each method based on your use case
 
 ### What You'll Need
@@ -65,7 +65,7 @@ A **Clone Disk** is a point-in-time copy of an existing `.raw` drive (the defaul
 
 For the step-by-step procedure, see [**Virtual Machine Drives**](vm-drives.md#adding-a-drive) and select **Clone Disk** in the **Media** field.
 
-## Method 2 — Non-Persistent Disk
+## Method 2 — Non-Persistent Drive
 
 A **Non-Persistent** drive references an existing `.raw` disk (the *master disk*) instead of copying it. Multiple VMs can each have a Non-Persistent drive that references the same master disk. Like a Clone Disk, each Non-Persistent drive starts with the same content as the master. Each VM can write to its drive as normal during its session, but those writes are kept separate for that VM and are discarded when the VM restarts. On the next boot, the drive reverts to its original state. VMs do not see each other's changes, and no VM changes the master.
 
@@ -75,12 +75,8 @@ With deduplication, the Non-Persistent drives do not use additional space for th
 
 To create one: add a drive to a VM, set **Media** to **Non-Persistent**, and select the master disk in **Media File**.
 
-{% hint style="warning" %}
-Do not delete the master disk. Every Non-Persistent drive that references it depends on it.
-{% endhint %}
-
 {% hint style="info" %}
-Any data a user saves to a Non-Persistent drive is lost at restart. Keep data that must persist on a separate standard **Disk** or on a NAS share.
+Any data a user saves to a Non-Persistent drive is lost at restart. Keep data that must persist on a separate standard **Disk** drive or on a NAS share.
 {% endhint %}
 
 For the field details, see [**Virtual Machine Drives**](vm-drives.md#adding-a-drive) and select **Non-Persistent** in the **Media** field. For a step-by-step procedure, see the KB article [Making a Non-Persistent VM](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/virtual-machines/making-a-nonpersistent-vm).
@@ -137,7 +133,8 @@ For the field details, see [**Virtual Machine Drives**](vm-drives.md#advanced-fi
 - **Use a NAS share** for shared application content, team file storage, build artifacts, media libraries, or any workflow where consistency across VMs matters.
 - **Use Shared Disk** when a guest cluster needs the same block device on every node — for example, a Windows Server Failover Clustering quorum disk or CSV volume.
 - **Do not** use Clone Disk to keep data in sync between VMs — clones diverge immediately and there is no merge-back.
-- **Do not** use Non-Persistent disks for data that must be kept — changes are discarded at every restart.
+- **Do not** use Non-Persistent drives for data that must be kept — changes are discarded at every restart.
+- **Do not** use Non-Persistent drives to keep VMs in sync with a source disk — existing drives do not pick up changes to the source.
 - **Do not** use Shared Disk as a general file-sharing method between VMs that are not clustered. Use a NAS share instead.
 
 ## Summary
@@ -151,8 +148,8 @@ In short: **Clone Disk for seeding, Non-Persistent for VMs that reset on restart
 
 ### Next Steps
 
-- [Virtual Machine Drives](vm-drives.md#adding-a-drive) — Create a Clone Disk, Non-Persistent disk, or Shared Disk
-- [Making a Non-Persistent VM](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/virtual-machines/making-a-nonpersistent-vm) — Convert a VM to boot from a Non-Persistent disk
+- [Virtual Machine Drives](vm-drives.md#adding-a-drive) — Create a Clone Disk, Non-Persistent drive, or Shared Disk
+- [Making a Non-Persistent VM](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/virtual-machines/making-a-nonpersistent-vm) — Convert a VM to boot from a Non-Persistent drive
 - [NAS Overview](../nas/overview.md) — Set up the NAS service
 - [NAS Shares](../nas/nas-shares.md) — Create and manage file shares
 - [Using Shared Disks for Windows Clustering](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/virtual-machines/using-shared-disks-windows-clustering) — Configure shared disks for a Windows failover cluster
