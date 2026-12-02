@@ -68,7 +68,7 @@ Whether you're evaluating VergeOS for your organization or planning your impleme
   * [**SRIOV NICs**](../system/sriov-nics.md) - Enable high-performance network virtualization with hardware acceleration
   * [**USB Passthrough**](../system/usb-passthrough.md) - Connect physical USB devices directly to virtual machines
 * [**VM Recipes**](https://app.gitbook.com/s/sppYQkyIET58BuAo0kqm/automation/vm-recipes) - Automate and streamline your workload deployments with customizable templates
-* [**Golden VM Images (Non-persistent VM Drives)**](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/virtual-machines/making-a-nonpersistent-vm) - Standardize VM deployments using a "master copy" of pre-configured VM drives for compliance, security, and management optimization
+* [**Golden VM Images (Non-Persistent Drives from VM Recipes)**](../virtual-machines/sharing-data-between-vms.md#update-a-golden-image-centrally-with-a-vm-recipe) - Standardize VM deployments on a golden image of pre-configured VM drives that you update once and propagate to every VM created from a VM recipe, for compliance, security, and management optimization
 * [**Embedded VDI Desktop**](../virtual-machines/vdi-overview.md) - Use built-in VDI functionality to provide virtual desktops
 
 {% hint style="success" %}

@@ -110,6 +110,10 @@ Recipe questions are used to determine key values. When a recipe is created, som
 
     Additional configuration options may be available dependent on the type selected.
 
+{% hint style="info" %}
+To deploy a golden image drive that you can update centrally, set the hidden `YB_DRIVE_<n>_NONPERSISTENT` question's **Default Value** to **True**. Each VM created from the recipe gets that drive as a Non-Persistent drive and receives drive changes when you republish the recipe. For the full procedure, see [Update a Golden Image Centrally with a VM Recipe](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/virtual-machines/sharing-data-between-vms#update-a-golden-image-centrally-with-a-vm-recipe).
+{% endhint %}
+
 ## Simulate a VM recipe
 
 You can simulate a VM recipe to test it. Simulating the recipe will allow you to view the user input form, test field validation and create sample answer files to verify your configuration. You may only simulate a VM recipe that is published to your local catalog. You may reference and clone Marketplace recipes to local catalog if desired.
