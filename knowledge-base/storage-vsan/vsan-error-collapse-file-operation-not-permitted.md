@@ -41,8 +41,9 @@ After a rolling upgrade to 26.2, one node starts logging a vSAN collapse error e
 **Key Points**
 
 - This is a known side effect of the rolling upgrade to 26.2, and it isn't data loss.
+- It's fixed in VergeOS 26.2.3. Until you're on 26.2.3, use the steps below.
 - The same few inode numbers repeat, on one node (sometimes more than one).
-- You can find the affected VMs yourself. Clearing the messages takes a short cleanup step from VergeOS Support.
+- You can find the affected VMs yourself. Clearing the messages takes a short cleanup step that VergeOS Support does with you on a remote session.
 - Raise the subscription **Throttle** to quiet the alert emails until then.
 {% endhint %}
 
@@ -75,7 +76,7 @@ Work through the inodes one at a time.
 3. **Find the VM.** Open each candidate VM's **Drives** list and match the file name in the **Media File** column.
 4. **Move the VM back.** Live-migrate that VM to the node that's logging the error, using **Specific Node** as the target (see [Live Migrations](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/virtual-machines/live-migrations)). Wait for the migration to finish.
 
-Moving the VM back lets the pending write finish, but it may not stop the messages by itself. If the inode is still logging after the migration, contact VergeOS Support with your list of inodes and the node name. Support finishes the cleanup on that node, one inode at a time, and the logs go quiet once the last one is done.
+Moving the VM back lets the pending write finish, but it may not stop the messages by itself. If the inode is still logging after the migration, open a support ticket with your list of inodes and the node name, and schedule a remote session. A VergeOS Support engineer finishes the cleanup live on that node during the call, one inode at a time, and the logs go quiet once the last one is done.
 
 ## Quiet the Alert Emails in the Meantime
 
@@ -105,5 +106,6 @@ Contact VergeOS support, and include a system diagnostics report ([Generating Sy
 **Document Information**
 
 - Last Updated: 2026-11-10
-- Applies to: VergeOS 26.2 (rolling upgrades from 26.1)
+- Applies to: VergeOS 26.2 before 26.2.3 (rolling upgrades from 26.1)
+- Fixed in: VergeOS 26.2.3
 {% endhint %}
