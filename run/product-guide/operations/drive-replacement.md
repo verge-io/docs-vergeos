@@ -259,7 +259,6 @@ If the replacement drive doesn't come online after **Format** and **Initialize**
 1. **Verify drive compatibility** - Ensure the replacement drive meets the same specifications as the original (capacity, interface type, performance c
 lass).
 2. **Check drive seating** - Ensure the new drive is fully seated in the slot.
-3. **Work through the troubleshooting steps** - If the drive still shows **Offline** with a "Device is empty" message, see [Replacement Drive Shows "De
-vice is empty" and Won't Join the vSAN](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/storage-vsan/vsan-replacement-drive-device-empty).
+3. **Work through the troubleshooting steps** - If the drive still shows **Offline** with a "Device is empty" message, see [Replacement Drive Shows "Device is empty" and Won't Join the vSAN](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/storage-vsan/vsan-replacement-drive-device-empty).
 4. **Contact support** - If the drive still won't come online, contact VergeOS support for assistance.
 
