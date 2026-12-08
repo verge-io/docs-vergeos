@@ -50,9 +50,9 @@ Shares can be created to provide NFS and/or CIFS access to a NAS volume.
 11. Select **User/Group Squashing** option
     - ***No Squashing (default)***
     - ***Squash Root***
-    - ***Squash All***
-    
+    - ***Squash All***    
 {% hint style="info" %}
+
 **User/Root Squashing is a security feature that denies special access rights based on UID of the user on the client machine; i.e. user ID on the client (connecting) computer does not dictate permissions on the share.**
 
 
@@ -91,14 +91,14 @@ Shares can be created to provide NFS and/or CIFS access to a NAS volume.
     {% hint style="warning" %}
     **Don't combine Allowed Hosts and Denied Hosts**
 
-    When both lists are set, a host on the Allowed Hosts list can connect even if it's also denied, and a host on neither list **can** connect. Adding a Denied Hosts list to an Allowed Hosts list therefore opens the share to every host that isn't listed. 
-    {% endhint %}
+    When both lists are set, a host on the Allowed Hosts list can connect even if it's also denied, and a host on neither list **can** connect. Adding a Denied Hosts list to an Allowed Hosts list therefore opens the share to every host that isn't listed.
+   {% endhint %}
 
-10. The **Read Only** option can be selected to deny any write operations via this share.
-11. The **Browseable** option can be selected to make the share visible in lists of available shares. This option is disabled by default.
-12. Specify a list of **Admin Users** and/or **Admin Groups** (optional). Admin Users/Groups are treated as root/administrator when accessing files through the share. If the share has a **Valid Users** or **Valid Groups** list, admin users/groups must also be included in one of those lists to connect.
-13. A **Force User Option / Force Group Option** can be specified to define a user or group that will be used for all file operations performed via this share (regardless of the user account used to connect).
-14. Select **Enable shadow copy** to let Windows users restore earlier versions of files and folders from the **Previous Versions** tab, using the volume's mounted snapshots. This also requires **Automatically Mount Snapshots** on the volume. See [Enabling Windows Previous Versions (Shadow Copy) on NAS CIFS Shares](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/storage-vsan/how-to-enable-win-previous-versions-cifs-share).
-15. **Advanced Configuration Options (advanced samba share options)** can be specified to handle special-case scenarios. (Advanced use only; please consult with VergeOS Support for assistance.)
-16. Click **Submit** to save the settings and create the new CIFS share.
+11. The **Read Only** option can be selected to deny any write operations via this share.
+12. The **Browseable** option can be selected to make the share visible in lists of available shares. This option is disabled by default.
+13. Specify a list of **Admin Users** and/or **Admin Groups** (optional). Admin Users/Groups are treated as root/administrator when accessing files through the share. If the share has a **Valid Users** or **Valid Groups** list, admin users/groups must also be included in one of those lists to connect.
+14. A **Force User Option / Force Group Option** can be specified to define a user or group that will be used for all file operations performed via this share (regardless of the user account used to connect).
+15. Select **Enable shadow copy** to let Windows users restore earlier versions of files and folders from the **Previous Versions** tab, using the volume's mounted snapshots. This also requires **Automatically Mount Snapshots** on the volume. See [Enabling Windows Previous Versions (Shadow Copy) on NAS CIFS Shares](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/storage-vsan/how-to-enable-win-previous-versions-cifs-share).
+16. **Advanced Configuration Options (advanced samba share options)** can be specified to handle special-case scenarios. (Advanced use only; please consult with VergeOS Support for assistance.)
+17. Click **Submit** to save the settings and create the new CIFS share.
 
