@@ -91,14 +91,6 @@ tags:
 * _Q35_ - AHCI (recommended)
 * _PC_ - IDE
 
-**Allow Hotplug (selected by default)** This allows drives and NICs to be added or removed without restarting the VM. Disable if guest OS or emulated hardware does not support it.
-
-{% hint style="info" %}
-**Hot-Plug Limitations**
-
-Hot-plug applies only to **drives and NICs**. Changes to CPU cores or RAM always require a power cycle to take effect. See [VM Hot-Plug Capabilities](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/tenants/vm-hotplug-capabilities) for details.
-{% endhint %}
-
 **Console Type \[dropdown]**
 
 * _VNC_ - provides basic graphical console connectivity; no audio or virtual USB support; adequate for most administrative uses
@@ -141,3 +133,43 @@ Hot-plug applies only to **drives and NICs**. Changes to CPU cores or RAM always
 * _Power On_ - VM will be powered on when power is restored (regardless of its state at the time of power loss)
 
 **Disable Power Cycle \[checkbox]** By default, when a reboot is initiated from the guest OS, the system will perform a complete power cycle (which re-initiates all the VM hardware.) When this option is selected, a guest-OS-initiated reboot will simply reset the guest operating system without a power cycle/hardware reset.
+
+## Advanced Fields
+
+Click **Advanced** at the top of the right column to show these fields.
+
+<!-- VERIFY: default values for the toggles below (screenshots show all deselected except Allow Hotplug) -->
+
+**Advanced Properties** A list of property/value pairs that change VM parameters that are not available in the standard fields. Use the toolbar to add, edit, delete, and reorder properties. For the available properties, see [VM Advanced Options](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/virtual-machines/vm-advanced-options).
+
+{% hint style="warning" %}
+Incorrect advanced properties can prevent the VM from starting. Change them only if you understand their effect.
+{% endhint %}
+
+**Machine migration power-cycle timeout** (in seconds) The maximum time that the system waits for this VM to respond during a migration before it power cycles the VM. A value of _0_ (default) uses the system-wide **Machine migration power-cycle timeout** setting. See [Advanced System Settings](../system/advanced-system-settings.md).
+
+**Allow Hotplug (selected by default)** Allows drives and NICs to be added or removed while the VM is running. Disable if the guest OS or emulated hardware does not support it. See [VM and Tenant Hot-Plug Capabilities](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/tenants/vm-hotplug-capabilities).
+
+**CPU Hotplug (deselected by default)** Allows CPU cores to be added while the VM is running. The guest OS must support CPU hot-add. <!-- VERIFY: version introduced; must the VM be powered off to enable; can cores be removed live; any max-cores/step rules -->
+
+**RAM Adjustment \[dropdown]** Selects how RAM can be changed while the VM is running. A VM can use only one option. Change this setting only when the VM is powered off.
+
+* ***None*** (default) - RAM changes can only be made while the VM is powered off; changes take effect at the next power on
+* ***Hotplug DIMMs*** - RAM can be added to the running VM in full DIMMs. Each DIMM is the size of the VM's initial RAM. RAM cannot be removed without a power cycle. See [Hot-Plug RAM on a Running VM](hot-plug-ram.md).
+* ***Ballooning*** - The VM is provisioned with the full configured RAM. A balloon driver in the guest OS can then reduce the RAM in use down to the **Min RAM** value. Hotplug DIMMs are not used when Ballooning is selected. <!-- VERIFY: Min RAM field location/behavior; balloon driver requirements -->
+
+For a comparison of the options, see [Hot-Plug RAM vs. Memory Ballooning](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/virtual-machines/hotplug-ram-vs-ballooning).
+
+**Nested Virtualization (deselected by default)** Exposes the host CPU's hardware virtualization extensions to the VM, so that the VM can run its own hypervisor (for example, Hyper-V in a Windows guest). Nested virtualization must also be enabled for the cluster. See [Cluster Settings](../system/cluster-settings.md).
+
+**IOMMU (deselected by default)** Adds a virtual IOMMU device to the VM. Some guest features require an IOMMU, such as device assignment inside the guest (for example, VFIO in a Linux guest) and DMA protection features in Windows. <!-- VERIFY: recommended use cases; Machine Type / UEFI requirements -->
+
+**Disable Hypervisor Flag (deselected by default)** Hides the hypervisor flag from the guest OS, so that the guest does not detect that it runs in a VM. Use this only for software that refuses to run in a VM. The guest OS can lose virtualization-specific optimizations when this option is enabled.
+
+**Use a legacy USB controller for older operating systems (deselected by default)** Emulates an older USB controller instead of the default controller. Enable this for older guest operating systems that do not include drivers for the default USB controller. <!-- VERIFY: controller types (e.g., UHCI/EHCI vs. xHCI) and example OSes -->
+
+**BIOS Serial Number (optional)** The SMBIOS system serial number that the VM reports to the guest OS. Leave blank to use the system ID, which gives each VM its own unique serial number. Set a specific value when software licensing or asset-management tools depend on a known serial number, for example after you migrate a VM from another platform. <!-- VERIFY: what the refresh icon next to the field does -->
+
+{% hint style="info" %}
+Changes to **Nested Virtualization**, **IOMMU**, **Disable Hypervisor Flag**, the legacy USB controller, and **BIOS Serial Number** take effect at the next power on of the VM.
+{% endhint %}

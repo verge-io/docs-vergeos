@@ -151,6 +151,7 @@
 
 * [Creating Virtual Machines (VMs)](product-guide/virtual-machines/creating-vms.md)
 * [VergeOS Guest OS Compatibility](product-guide/virtual-machines/guest-os-compatibility.md)
+* [Hot-Plug RAM on a Running VM](product-guide/virtual-machines/hot-plug-ram.md)
 * [Importing VMs from a NAS Volume](product-guide/virtual-machines/import-from-nas.md)
 * [Importing VMs from Uploaded Media Images](product-guide/virtual-machines/import-from-upload.md)
 * [Importing VMs from VMware Service Backup Jobs](product-guide/virtual-machines/import-from-vmware.md)
