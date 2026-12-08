@@ -116,7 +116,7 @@ A snapshot profile isn't required for Previous Versions; manual snapshots work t
 Share these steps with Windows users once Previous Versions is enabled.
 
 {% hint style="info" %}
-These steps are based on Windows 10 and 11. Menu names and dialog layouts can vary slightly between Windows versions. If your screens look different, see Microsoft's instructions for [restoring previous versions of files and folders](https://support.microsoft.com/help/17119) (see the **Restore files with File History** section).
+These steps are based on Windows 10 and 11. Menu names and dialog layouts can vary slightly between Windows versions. If your screens look different, see Microsoft's instructions for [restoring previous versions of files and folders](https://support.microsoft.com/help/17119) 
 {% endhint %}
 
 1. In File Explorer, browse to the file or folder on the mapped drive. To recover a deleted file, browse to the folder that contained it.
