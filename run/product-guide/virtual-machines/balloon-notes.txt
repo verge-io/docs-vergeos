@@ -1,0 +1,31 @@
+memory ballooning
+
+
+- feature that allows VergeOS host memory reclamation from a VM,  using a driver inside the guest OS to create artificial memory pressure, allowing the host
+to reclaim unused or less-important memory pages from a VM when host memory is scarce
+- has to be turned on per vm (advanced settings) - ballooning has to be enabled when the VM is powered off. 
+- cannot have memory ballooning and memory hotplug enabled at the same time for a vm
+- provisions full amount of RAM at boot (same as normal vm)
+- balloon driver deflates the guest down to a new "Min RAM" floor, which the VM sits at until the floor is raised. 
+- min RAM floor just defaults to the amount of RAM defined for the VM, until it is changed
+- when lowering min RAM on a live VM, verify the guest has enough free memory first - forcing the guest below what it needs can crash it
+- changing the min setting changes balloon on the running VM immediately
+- min RAM setting must be a whole number
+- Boot: provisioned at full RAM, deflates to Min RAM; log reads "RAM balloon target set to N MB (waiting for guest)" - the guest doing the deflating is visible via BALLOON_CHANGE in syslog.
+- Guest balloon driver detection: the VM tracks pending -> confirmed on the first guest balloon report; if no driver reports, a resolvable "Guest Balloon Driver Not Detected" alarm appears with driver-install guidance, auto-clears when the driver reports, on power-off, or via acknowledge.- A guest that takes memory back on its own (driver died after confirming) re-arms the alarm instead of confirming. running_ram stays what the guest actually reported - never a requested target.
+- Cluster meter: a ballooned VM counts its full provisioned RAM (matching placement), not the balloon target.
+- VMs list (hidden Min RAM column)
+- Special Service VMs (e.g. NAS service) refuse ballooning (vm form hides the field and API refuses it with a clear message)
+- min RAM setting decouples from VM RAM setting as soon as it is set
+- requirements: driver needed 
+- if you edit a vm and lower the RAM setting below the balloon min RAM setting, the min RAM setting is adjusted to follow it.
+- min RAM setting only means anything on a VM set to balloon.  If you change VM to none or hotplug DIMM and then back to balloon, 
+the min RAM setting is again coupled with the VM RAM setting.
+
+- cluster RAM meter vs placement: the meter now counts a ballooned VM's full provisioned RAM (what placement admits on) instead of the live balloon target, so the home page no longer shows free capacity that a power-on can't use. Verified: a ballooned VM provisioned 8192 / ballooned to 2048 adds 8192 to used_ram.
+- Migration carries the live balloon level, no re-deflation on the destination
+
+- include cautions and warnings about use
+- for now this feature just allows manually reclaiming and giving back mem to vms by editing the VM fields (via UI or API calls). we dont 
+need to point out this out to user explicitly - just dont want you to assume we have automatic triggers in place for this
+
