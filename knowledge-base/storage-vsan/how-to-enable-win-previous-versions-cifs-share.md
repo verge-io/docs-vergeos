@@ -84,6 +84,12 @@ Users need at least one volume snapshot to see previous versions. To test:
 4. Right-click the file and select **Properties**, then select the **Previous Versions** tab. (On Windows 11, you can also right-click and select **Show more options > Restore previous versions**.)
 5. Confirm the list shows an entry with a date that matches the snapshot.
 
+   {% hint style="warning" %}
+   **Known issue: Previous Versions times are shifted by the UTC offset**
+
+   Windows may show each version's time shifted by your time zone's offset from UTC. For example, a snapshot taken at 11:22 AM US Eastern Standard Time (UTC-5) shows as 6:22 AM. This happens because the NAS labels snapshots in local time, and Windows reads those labels as UTC and converts them again. The listed versions are the right snapshots. Only the displayed time is off. Expect the entry for your test snapshot to be shifted by that offset, and don't treat it as a failed setup.
+   {% endhint %}
+
 ![Previous Versions tab in the Windows file Properties dialog, listing an earlier version of a file on a mapped NAS share](../.gitbook/assets/previous-version-windows-properties.png)
 
 ## Step 4: Assign a Snapshot Profile to the Volume (Recommended)
@@ -141,6 +147,10 @@ Using **Restore** replaces the current file or folder contents on the share. If 
 - Confirm the file has actually changed since the oldest retained snapshot. Try a folder instead, or a file you know has been edited.
 - Disconnect and reconnect the mapped drive, or sign out and back in to Windows, so the client reconnects to the share with the new settings.
 
+**The times in the Previous Versions list don't match the snapshot times.**
+
+This is a known issue. Windows shows the times shifted by the time zone's offset from UTC (for example, 5 hours earlier in US Eastern Standard Time), because the NAS labels snapshots in local time and Windows treats those labels as UTC. The versions are the correct snapshots. To match a version to a snapshot, reverse the shift (in US Eastern Standard Time, add 5 hours to the displayed time), then compare with the snapshot list on the volume dashboard.
+
 **The share is on a remote volume.**
 
 Previous Versions isn't available for remote volumes, because volume snapshots can only be taken on local volumes. To offer self-service restores, keep the data on a local volume.
@@ -160,5 +170,5 @@ For other share access problems, see [Troubleshooting NAS Shares](troubleshootin
 {% hint style="info" %}
 **Document Information**
 
-- Last Updated: 2026-11-23
+- Last Updated: 2026-12-08
 {% endhint %}
