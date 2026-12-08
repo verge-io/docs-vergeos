@@ -42,16 +42,20 @@ This ensures the data is in a good state for cloning.
 5. Click the **Edit** icon ![edit icon pencil](../.gitbook/assets/edit-icon-pencil.png) for the original **Disk Media Type**.
 
 {% hint style="info" %}
-he new disk will show a **Media Type** of **Non-Persistent**. Any changes made to this disk will be reverted upon a reboot of the VM.
+The new disk will show a **Media Type** of **Non-Persistent**. Any changes made to this disk will be reverted upon a reboot of the VM.
 {% endhint %}
 
 6. Uncheck the **Enabled** checkbox.
 7. Start the VM by selecting **Power On** from the left-hand menu or clicking the **Play button**:
 
-This will boot the VM using the non-persistent disk. The disk is fully writable during the session, but all changes will be discarded upon reboot, reverting the VM back to its original state.
+This will boot the VM using the non-persistent drive. The drive is fully writable during the session, but all changes will be discarded upon reboot, reverting the VM back to its original state.
 
 {% hint style="warning" %}
 **Do not delete the original disk. It will not take up additional space due to Deduplication.**
+{% endhint %}
+
+{% hint style="info" %}
+A Non-Persistent drive always reverts to its original state; later changes to the original disk are not applied to it. To keep many VMs on a golden image that you can update centrally, create the VMs from a VM recipe. See [Update a Golden Image Centrally with a VM Recipe](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/virtual-machines/sharing-data-between-vms#update-a-golden-image-centrally-with-a-vm-recipe).
 {% endhint %}
 
 ***

@@ -191,6 +191,8 @@ Use this procedure when a drive has already failed and is no longer responding, 
 The system will begin the repair process. The drive status will change to "Repairing" and the dashboard will show an **Estimated Repair Completion date and time.**
 {% endhint %}
 
+If the drive stays **Offline** after **Format** and **Initialize**, or **Replace** doesn't work, see [Troubleshooting](#troubleshooting).
+
 ***
 
 ## Scenario 2: Proactively Replace a Working Drive
@@ -234,6 +236,8 @@ Use this procedure when a drive is still operational but showing warning signs (
 After the vSAN has completed a full walk, the repair process will begin and the drive status will change to "Repairing." The drive dashboard will indicate an **Estimated Repair Completion date and time.**
 {% endhint %}
 
+If the drive stays **Offline** after **Format** and **Initialize**, or **Replace** doesn't work, see [Troubleshooting](#troubleshooting).
+
 ***
 
 ## During the Repair Process
@@ -250,9 +254,11 @@ The following applies to **both** replacement scenarios:
 
 ## Troubleshooting
 
-If the **Replace** option is not working or the replacement process fails:
+If the replacement drive doesn't come online after **Format** and **Initialize**, or the **Replace** option doesn't work:
 
-1. **Powercycle the node** - This can help the system properly detect the new drive and clear any stale state.
-2. **Verify drive compatibility** - Ensure the replacement drive meets the same specifications as the original (capacity, interface type, performance class).
-3. **Check drive seating** - Ensure the new drive is properly seated in the slot.
-4. **Contact support** - If issues persist after a powercycle, contact VergeOS support for assistance.
+1. **Verify drive compatibility** - Ensure the replacement drive meets the same specifications as the original (capacity, interface type, performance c
+lass).
+2. **Check drive seating** - Ensure the new drive is fully seated in the slot.
+3. **Work through the troubleshooting steps** - If the drive still shows **Offline** with a "Device is empty" message, see [Replacement Drive Shows "Device is empty" and Won't Join the vSAN](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/storage-vsan/vsan-replacement-drive-device-empty).
+4. **Contact support** - If the drive still won't come online, contact VergeOS support for assistance.
+
