@@ -20,7 +20,7 @@ editor: markdown
 dateCreated: 2026-10-30T00:00:00.000Z
 description: >-
   After a hot swap, a replacement vSAN drive can stay offline with "Device is
-  empty, need to call formatdevice or newdevice first" even after Format and
+  empty, need to call formatdevice.." after Format and
   Initialize. This article provides step-by-step troubleshooting instructions.
 tags:
   - vsan
