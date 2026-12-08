@@ -40,10 +40,10 @@ Windows users can recover earlier copies of files and folders on a NAS CIFS shar
 {% hint style="info" %}
 **Key Points**
 
-- ***Previous Versions*** on a CIFS share is built from **NAS volume snapshots**, scheduled or manual. System snapshots aren't included.
-- To turn it on, enable **Automatically Mount Snapshots** on the **volume** and **Enable shadow copy** on the **CIFS share**.
-- A **Snapshot Profile** is recommended for regular snapshots and automatic retention. Retained snapshots determine how far back users can go.
-- A file lists previous versions only where it changed between snapshots.
+- The Windows *Previous Versions* feature on a CIFS share uses VergeOS **NAS volume snapshots**, either scheduled or manual. System snapshots aren't included.
+- To turn it on, enable **Automatically Mount Snapshots** on the volume and **Enable shadow copy** on the CIFS share.
+- A **Snapshot Profile** is recommended so snapshots run regularly and are kept automatically. How far back users can go depends on which snapshots are kept.
+- A file only shows previous versions if it changed between snapshots.
 {% endhint %}
 
 ## Prerequisites
