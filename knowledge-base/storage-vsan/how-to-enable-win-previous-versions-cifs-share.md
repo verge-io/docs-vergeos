@@ -98,15 +98,17 @@ A snapshot profile isn't required for Previous Versions; manual snapshots work t
 
 1. Navigate to **NAS > Volumes** and double-click the volume to open its dashboard.
 2. Click **Edit** on the left menu.
-3. In the **Snapshot Profile** field, select the profile from the dropdown list.
+3. In the **Snapshot profile** field, select the profile from the dropdown list. 
 4. Click **Submit**.
 
 {% hint style="info" %}
 **Choosing a profile for Previous Versions**
 
-Each retained volume snapshot is a possible restore point. Users see it for a file only if the file changed between snapshots. For example, a profile that takes a snapshot every hour and keeps 12, plus a daily snapshot kept for 7 days, gives users hourly restore points for the previous 12 hours and daily restore points for the past week.
+- You can use an existing Snapshot profile or create a new one at **System** > **Snapshot Profiles.**
 
-Keep the number of retained snapshots reasonable. Every snapshot consumes more vSAN space as the volume's data changes, and a very long list of versions is harder for users to work with. See [NAS Volume Snapshots and Restores](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/nas/volume-snapshots-restores) for more on volume snapshot scheduling and space usage.
+- Each retained volume snapshot is a possible restore point. Users see it for a file only if the file changed between snapshots. For example, a profile that takes a snapshot every hour and keeps 12, plus a daily snapshot kept for 7 days, gives users hourly restore points for the previous 12 hours and daily restore points for the past week.
+
+- Keep the number of retained snapshots reasonable. Every snapshot consumes more vSAN space as the volume's data changes, and a very long list of versions is harder for users to work with. See [NAS Volume Snapshots and Restores](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/nas/volume-snapshots-restores) for more on volume snapshot scheduling and space usage.
 {% endhint %}
 
 ## Restoring a File or Folder (End-User Steps)
