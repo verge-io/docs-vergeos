@@ -182,4 +182,5 @@ For other share access problems, see [Troubleshooting NAS Shares](troubleshootin
 **Document Information**
 
 - Last Updated: 2026-12-08
+- vergeOS Version: 26.2.3
 {% endhint %}
