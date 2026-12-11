@@ -1,0 +1,75 @@
+# Table of contents
+
+* [VergeOS Multi System Manager](README.md)
+
+## Plan and deploy
+
+* [Choose a deployment](plan-and-deploy/implementation-guide/README.md)
+  * [Install the VSM appliance](plan-and-deploy/implementation-guide/appliance.md)
+  * [Install VSM on Kubernetes](plan-and-deploy/implementation-guide/kubernetes.md)
+  * [Supported VergeOS versions](plan-and-deploy/implementation-guide/supported-versions.md)
+
+## Run the platform
+
+* [Platform overview](run-the-platform/platform-overview/README.md)
+  * [Start at Overview](run-the-platform/platform-overview/overview.md)
+  * [Work with tables](run-the-platform/platform-overview/tables.md)
+  * [Read freshness, coverage, and status](run-the-platform/platform-overview/freshness-and-status.md)
+  * [Understand license notices](run-the-platform/platform-overview/license-notices.md)
+* [Operations](run-the-platform/operations/README.md)
+  * [Triage Alerts](run-the-platform/operations/alerts.md)
+  * [Search inventory and use VM consoles](run-the-platform/operations/inventory.md)
+  * [Tasks, Actions, and Audit](run-the-platform/operations/tasks-actions-audit.md)
+  * [Use a System workspace](run-the-platform/operations/systems.md)
+  * [Review protection](run-the-platform/operations/protection.md)
+  * [Review governance](run-the-platform/operations/governance.md)
+  * [Use the assistant](run-the-platform/operations/assistant.md)
+* [Maintenance and monitoring](run-the-platform/maintenance-and-monitoring/README.md)
+  * [Investigate performance](run-the-platform/maintenance-and-monitoring/metrics.md)
+  * [Search logs](run-the-platform/maintenance-and-monitoring/logs.md)
+  * [Review capacity and optimization](run-the-platform/maintenance-and-monitoring/capacity.md)
+  * [Review lifecycle and updates](run-the-platform/maintenance-and-monitoring/lifecycle.md)
+  * [Check VSM health](run-the-platform/maintenance-and-monitoring/health.md)
+  * [Diagnose metrics and logs](run-the-platform/maintenance-and-monitoring/metrics-and-logs.md)
+  * [Metric history](run-the-platform/maintenance-and-monitoring/metric-history.md)
+  * [Collect diagnostics for support](run-the-platform/maintenance-and-monitoring/support-bundles.md)
+  * [Troubleshoot common issues](run-the-platform/maintenance-and-monitoring/troubleshooting.md)
+* [System administration](run-the-platform/system-administration/README.md)
+  * [Settings and runtime configuration](run-the-platform/system-administration/settings.md)
+  * [Manage the VSM license](run-the-platform/system-administration/license.md)
+  * [Onboard a System](run-the-platform/system-administration/onboard-a-system.md)
+  * [Manage Systems](run-the-platform/system-administration/manage-systems.md)
+  * [Disable, offboard, or delete a System](run-the-platform/system-administration/remove-a-system.md)
+  * [Configuration baselines](run-the-platform/system-administration/configuration-baselines.md)
+  * [Open-source software notices](run-the-platform/system-administration/open-source.md)
+* [Authentication](run-the-platform/authentication/README.md)
+  * [Configure single sign-on](run-the-platform/authentication/single-sign-on.md)
+  * [Control access](run-the-platform/authentication/access.md)
+  * [Recover administrator access](run-the-platform/authentication/recover-access.md)
+* [Appliance](run-the-platform/appliance/README.md)
+  * [Use the appliance console](run-the-platform/appliance/console.md)
+  * [Manage identity and certificates](run-the-platform/appliance/identity-and-certificates.md)
+  * [Configure an outbound proxy](run-the-platform/appliance/outbound-proxy.md)
+  * [Update VSM](run-the-platform/appliance/updates.md)
+  * [Maintain the operating system](run-the-platform/appliance/os-maintenance.md)
+  * [Grow storage](run-the-platform/appliance/storage.md)
+  * [Troubleshoot](run-the-platform/appliance/troubleshooting.md)
+  * [Factory reset](run-the-platform/appliance/factory-reset.md)
+
+## Automate, protect, and extend
+
+* [Backup and DR](automate-protect-and-extend/backup-and-dr/README.md)
+  * [Back up VSM and check upgrades](automate-protect-and-extend/backup-and-dr/backup-and-recovery.md)
+  * [Back up and restore the appliance](automate-protect-and-extend/backup-and-dr/backup-and-restore.md)
+* [Automation](automate-protect-and-extend/automation/README.md)
+  * [Send notifications](automate-protect-and-extend/automation/notifications.md)
+  * [Set Alert policies](automate-protect-and-extend/automation/alert-policies.md)
+* [Integrations and APIs](automate-protect-and-extend/integrations-and-apis/README.md)
+  * [Create service accounts and API tokens](automate-protect-and-extend/integrations-and-apis/service-accounts.md)
+* [Private AI](automate-protect-and-extend/private-ai/README.md)
+  * [Configure an AI provider](automate-protect-and-extend/private-ai/ai-provider.md)
+
+## Release notes
+
+* [All releases](release-notes/overview.md)
+* [VSM 1.1](release-notes/1-1.md)
