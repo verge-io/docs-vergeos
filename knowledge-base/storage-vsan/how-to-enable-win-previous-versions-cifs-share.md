@@ -1,7 +1,7 @@
 ---
 title: Enabling Windows Previous Versions (Shadow Copy) on NAS CIFS Shares
 slug: how-to-enable-win-previous-versions-cifs-share
-description: How to let Windows users restore earlier copies of files and folders on a VergeOS NAS CIFS share from the Previous Versions tab, using automatically mounted volume snapshots, and the CIFS share shadow copy option.
+description: How to let Windows users restore earlier copies of files/folders on a NAS CIFS share from the Previous Versions tab using automatically mounted volume snapshots and the CIFS share shadow copy option.
 author: VergeOS Documentation Team
 date: 2026-11-22T00:00:00.000Z
 semantic_keywords:
