@@ -117,7 +117,7 @@ A snapshot profile isn't required for Previous Versions; manual snapshots work t
 
 - Each retained volume snapshot is a possible restore point. Users see it for a file only if the file changed between snapshots. For example, a profile that takes a snapshot every hour and keeps 12, plus a daily snapshot kept for 7 days, gives users hourly restore points for the previous 12 hours and daily restore points for the past week.
 
-- Keep the number of retained snapshots reasonable. Every snapshot consumes more vSAN space as the volume's data changes, and a very long list of versions is harder for users to work with. See [NAS Volume Snapshots and Restores](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/nas/volume-snapshots-restores) for more on volume snapshot scheduling and space usage.
+- Retaining tens of snapshots is generally reasonable for most deployments. Larger snapshot histories may be supported, but the practical limit depends on workload characteristics, data change rates, and available vSAN capacity. See [NAS Volume Snapshots and Restores](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/nas/volume-snapshots-restores) for more on volume snapshot scheduling and space usage.
 {% endhint %}
 
 ## Restoring a File or Folder (End-User Steps)
