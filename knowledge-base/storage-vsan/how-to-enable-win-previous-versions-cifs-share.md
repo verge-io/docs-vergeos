@@ -62,7 +62,7 @@ Windows users can recover earlier copies of files and folders on a NAS CIFS shar
 {% hint style="info" %}
 **Only new snapshots are mounted automatically**
 
-With this option enabled, snapshots taken from now on are automatically mounted in a `.snapshots` directory at the root of the volume. This is what the CIFS share reads from to present previous versions. Snapshots taken before you enabled the option aren't mounted. To make an earlier snapshot available to Previous Versions, mount it manually:
+With this option enabled, snapshots taken from now on are automatically mounted in a `.snapshots` directory at the root of the volume. This is what the CIFS share reads from to present previous versions. Snapshots taken before you enabled the option aren't mounted. To make an earlier snapshot available to *Previous Versions*, mount it manually:
 
 1. Navigate to **NAS** > **Volumes** and double-click the volume to open its dashboard.
 2. Click **Snapshots** on the left menu.
