@@ -21,9 +21,9 @@ categories:
 
 # Hardening Checklist
 
-Use this checklist to track each control in the [Security Baseline](overview.md). Use a separate copy for each environment.
+Use this checklist to track each control in the [Security Baseline](README.md). Use a separate copy for each environment.
 
-{% file src="../../.gitbook/assets/vergeos-hardening-checklist.csv" %}
+{% file src="../.gitbook/assets/vergeos-hardening-checklist.csv" %}
 Hardening checklist (CSV)
 {% endfile %}
 

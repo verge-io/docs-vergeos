@@ -27,7 +27,7 @@ categories:
 
 # Compute and VM Hardening
 
-This page covers cluster CPU protections and the VM settings that control guest isolation, boot integrity, console access, and exports. Part of the [Security Baseline](overview.md). Track progress with the [Hardening Checklist](checklist.md).
+This page covers cluster CPU protections and the VM settings that control guest isolation, boot integrity, console access, and exports. Part of the [Security Baseline](README.md). Track progress with the [Hardening Checklist](checklist.md).
 
 {% hint style="info" %}
 Defaults can change between releases. Confirm the current value before you change it.
@@ -107,11 +107,11 @@ Passthrough can block live migration. Check migration and recovery for each affe
 
 ## Related pages
 
-- [Cluster Settings](../system/cluster-settings.md)
-- [Device Passthrough Overview](../system/device-pass-overview.md)
-- [SR-IOV NICs](../system/sriov-nics.md)
-- [NVIDIA vGPU Configuration](../system/nvidia-vgpu-configuration.md)
-- [Virtual Machine Fields](../virtual-machines/vm-field-descriptions.md)
-- [Using the Virtual Machine Remote Console](../virtual-machines/vm-remote-console.md)
-- [VM Export Volume](../virtual-machines/vm-export-volume.md)
-- [Permissions](../system/permissions.md)
+- [Cluster Settings](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/cluster-settings)
+- [Device Passthrough Overview](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/device-pass-overview)
+- [SR-IOV NICs](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/sriov-nics)
+- [NVIDIA vGPU Configuration](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/nvidia-vgpu-configuration)
+- [Virtual Machine Fields](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/virtual-machines/vm-field-descriptions)
+- [Using the Virtual Machine Remote Console](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/virtual-machines/vm-remote-console)
+- [VM Export Volume](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/virtual-machines/vm-export-volume)
+- [Permissions](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/permissions)

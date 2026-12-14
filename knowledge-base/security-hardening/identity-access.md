@@ -29,7 +29,7 @@ categories:
 
 # Identity and Access Hardening
 
-This page covers the controls for sign-in, sessions, permissions, API keys, OIDC applications, and host access. Part of the [Security Baseline](overview.md). Track progress with the [Hardening Checklist](checklist.md).
+This page covers the controls for sign-in, sessions, permissions, API keys, OIDC applications, and host access. Part of the [Security Baseline](README.md). Track progress with the [Hardening Checklist](checklist.md).
 
 {% hint style="info" %}
 Defaults can change between releases. Confirm the current value before you change it.
@@ -222,10 +222,10 @@ Do not rely on the `/vsan/.ssh_no_password` marker to block SSH password sign-in
 
 ## Related pages
 
-* [Two-Factor Authentication (MFA)](../auth/multifactor-auth.md)
-* [Authorization Sources - Overview](../auth/auth-sources-general.md)
-* [VergeOS OIDC Applications Overview](../auth/oidc-apps-overview.md)
-* [Users and Groups](../system/users-groups.md)
-* [Permissions](../system/permissions.md)
-* [API Keys](../system/api-keys.md)
-* [Advanced System Settings](../system/advanced-system-settings.md)
+* [Two-Factor Authentication (MFA)](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/authentication/multifactor-auth)
+* [Authorization Sources - Overview](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/authentication/auth-sources-general)
+* [VergeOS OIDC Applications Overview](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/authentication/oidc-apps-overview)
+* [Users and Groups](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/users-groups)
+* [Permissions](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/permissions)
+* [API Keys](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/api-keys)
+* [Advanced System Settings](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/advanced-system-settings)

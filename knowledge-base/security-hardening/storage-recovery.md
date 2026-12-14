@@ -25,7 +25,7 @@ categories:
 
 # Storage and Recovery Hardening
 
-This page covers vSAN encryption, immutable snapshots, Site Sync replication, and recovery testing. Part of the [Security Baseline](overview.md). Track progress with the [Hardening Checklist](checklist.md).
+This page covers vSAN encryption, immutable snapshots, Site Sync replication, and recovery testing. Part of the [Security Baseline](README.md). Track progress with the [Hardening Checklist](checklist.md).
 
 {% hint style="info" %}
 Defaults can change between releases. Confirm the current value before you change it.
@@ -118,9 +118,9 @@ For routine drills, restore selected VMs or tenants from a system snapshot. A se
 
 ## Related pages
 
-- [VergeOS Installation Guide](../operations/sop-verge-install.md)
-- [Configuring the Sites Dashboard (Adding Sites)](../system/site-dashboard-add-sites.md)
-- [Tenant Snapshots](../tenants/tenant-snapshots.md)
+- [VergeOS Installation Guide](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/operations/sop-verge-install)
+- [Configuring the Sites Dashboard (Adding Sites)](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/site-dashboard-add-sites)
+- [Tenant Snapshots](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/tenants/tenant-snapshots)
 - [Immutable Snapshots](https://app.gitbook.com/s/sppYQkyIET58BuAo0kqm/backup-and-dr/immutable-snapshots)
 - [Snapshot Profiles](https://app.gitbook.com/s/sppYQkyIET58BuAo0kqm/backup-and-dr/snapshot-profiles)
 - [Configuring a Site Sync](https://app.gitbook.com/s/sppYQkyIET58BuAo0kqm/backup-and-dr/sync-configuration)

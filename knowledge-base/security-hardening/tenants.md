@@ -24,7 +24,7 @@ categories:
 
 # Tenant Isolation Hardening
 
-This page covers tenant network attachments, snapshot access, and network containment. Part of the [Security Baseline](overview.md). Track progress with the [Hardening Checklist](checklist.md).
+This page covers tenant network attachments, snapshot access, and network containment. Part of the [Security Baseline](README.md). Track progress with the [Hardening Checklist](checklist.md).
 
 {% hint style="info" %}
 Defaults can change between releases. Confirm the current value before you change it.
@@ -60,8 +60,8 @@ Defaults can change between releases. Confirm the current value before you chang
 
 ## Related pages
 
-* [Tenants (Virtual Data Centers)](../tenants/overview.md)
-* [Configure Tenant Layer 2 Networks](../tenants/layer-2-networks.md)
-* [Modifying Tenants](../tenants/tenant-modifications.md)
-* [Tenant Snapshots](../tenants/tenant-snapshots.md)
-* [Tenant Restores](../tenants/tenant-restores.md)
+* [Tenants (Virtual Data Centers)](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/tenants/overview)
+* [Configure Tenant Layer 2 Networks](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/tenants/layer-2-networks)
+* [Modifying Tenants](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/tenants/tenant-modifications)
+* [Tenant Snapshots](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/tenants/tenant-snapshots)
+* [Tenant Restores](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/tenants/tenant-restores)

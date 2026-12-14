@@ -25,7 +25,7 @@ categories:
 
 # Platform Operations Hardening
 
-This page covers software updates, out-of-band (BMC) access, and the ownership and review work that keeps a hardened system hardened. Part of the [Security Baseline](overview.md). Track progress with the [Hardening Checklist](checklist.md).
+This page covers software updates, out-of-band (BMC) access, and the ownership and review work that keeps a hardened system hardened. Part of the [Security Baseline](README.md). Track progress with the [Hardening Checklist](checklist.md).
 
 {% hint style="info" %}
 Defaults can change between releases. Confirm the current value before you change it.
@@ -83,10 +83,10 @@ One configuration pass cannot prevent drift.
 
 ## Related pages
 
-- [Licensing and Software Updates](../system/update-settings.md)
-- [VergeOS Version Update Guide](../operations/sop-update.md)
-- [IPMI](../system/ipmi.md)
-- [The System Event Log (SEL)](../system/sel.md)
-- [Nodes Overview](../system/nodes-overview.md)
-- [API Keys](../system/api-keys.md)
-- [Server Certificates](../system/certificates.md)
+- [Licensing and Software Updates](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/update-settings)
+- [VergeOS Version Update Guide](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/operations/sop-update)
+- [IPMI](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/ipmi)
+- [The System Event Log (SEL)](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/sel)
+- [Nodes Overview](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/nodes-overview)
+- [API Keys](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/api-keys)
+- [Server Certificates](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/certificates)

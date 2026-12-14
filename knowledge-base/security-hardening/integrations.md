@@ -28,7 +28,7 @@ categories:
 
 # Integrations Hardening
 
-This page covers certificate validation for external endpoints, catalog publishing, webhooks, SMTP, and authentication source logging. Part of the [Security Baseline](overview.md). Track progress with the [Hardening Checklist](checklist.md).
+This page covers certificate validation for external endpoints, catalog publishing, webhooks, SMTP, and authentication source logging. Part of the [Security Baseline](README.md). Track progress with the [Hardening Checklist](checklist.md).
 
 {% hint style="info" %}
 Defaults can change between releases. Confirm the current value before you change it.
@@ -88,10 +88,10 @@ Test mail delivery before you depend on email MFA. A failed relay blocks MFA cod
 
 ## Related pages
 
-- [Server Certificates](../system/certificates.md)
-- [SMTP](../system/smtp.md)
-- [Authorization Sources - Overview](../auth/auth-sources-general.md)
-- [Two-Factor Authentication (MFA)](../auth/multifactor-auth.md)
-- [Transitioning from VMware to VergeOS](../intro/transition-from-vmware.md)
+- [Server Certificates](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/certificates)
+- [SMTP](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/smtp)
+- [Authorization Sources - Overview](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/authentication/auth-sources-general)
+- [Two-Factor Authentication (MFA)](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/authentication/multifactor-auth)
+- [Transitioning from VMware to VergeOS](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/platform-overview/transition-from-vmware)
 - [Webhooks](https://app.gitbook.com/s/sppYQkyIET58BuAo0kqm/automation/webhooks)
 - [Recipe catalogs and repositories](https://app.gitbook.com/s/sppYQkyIET58BuAo0kqm/automation/recipes-organization)

@@ -28,7 +28,7 @@ categories:
 
 # Logging and Monitoring Hardening
 
-This page covers log export, timestamps, API abuse limits, alarm routing, and external monitoring of protection state. Part of the [Security Baseline](overview.md). Track progress with the [Hardening Checklist](checklist.md).
+This page covers log export, timestamps, API abuse limits, alarm routing, and external monitoring of protection state. Part of the [Security Baseline](README.md). Track progress with the [Hardening Checklist](checklist.md).
 
 {% hint style="info" %}
 Defaults can change between releases. Confirm the current value before you change it.
@@ -112,12 +112,12 @@ Sources include **System Snapshots**, the outgoing sync **Snapshot Queue** and *
 
 ## Related pages
 
-- [Advanced System Settings](../system/advanced-system-settings.md)
-- [Time Settings](../system/time-settings.md)
-- [Nodes Overview](../system/nodes-overview.md)
-- [Alarms](../operations/alarms.md)
-- [SMTP](../system/smtp.md)
-- [Volume Syncs](../nas/volume-syncs.md)
+- [Advanced System Settings](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/advanced-system-settings)
+- [Time Settings](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/time-settings)
+- [Nodes Overview](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/nodes-overview)
+- [Alarms](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/operations/alarms)
+- [SMTP](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/smtp)
+- [Volume Syncs](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/nas/volume-syncs)
 - [Webhooks](https://app.gitbook.com/s/sppYQkyIET58BuAo0kqm/automation/webhooks)
 - [Monitoring Site Syncs](https://app.gitbook.com/s/sppYQkyIET58BuAo0kqm/backup-and-dr/monitoring-site-syncs)
 - [System Snapshots](https://app.gitbook.com/s/sppYQkyIET58BuAo0kqm/backup-and-dr/system-snapshots)

@@ -30,7 +30,7 @@ categories:
 
 # Network Hardening
 
-This page covers hardening controls for VergeOS networks, network services, VPNs, and time synchronization. Part of the [Security Baseline](overview.md). Track progress with the [Hardening Checklist](checklist.md).
+This page covers hardening controls for VergeOS networks, network services, VPNs, and time synchronization. Part of the [Security Baseline](README.md). Track progress with the [Hardening Checklist](checklist.md).
 
 {% hint style="info" %}
 Defaults can change between releases. Confirm the current value before you change it.
@@ -212,7 +212,7 @@ Keep authentication, certificate checks, and log timestamps accurate.
 
 **Default:** **NTP Servers** is `0.pool.ntp.org` through `3.pool.ntp.org`. **NTP Max Clocks** is 11, **NTP Min Clocks** is 4, and **NTP Min Sane** is 1.
 
-**Configure:** In **System > Time Settings**, set **NTP Servers** to reachable, approved sources. Do not set a quorum the sources cannot meet. For example, four independent sources can use **NTP Max Clocks** 4, **NTP Min Clocks** 3, and **NTP Min Sane** 2; [Time Settings](../system/time-settings.md) advises changing these only with VergeOS support. Use PTP only with a dedicated physical timing network and interface, an assigned domain, and hardware timestamp support. Review priority (for example, 128), two-step, and DSCP against that design. Restrict timing traffic to approved infrastructure.
+**Configure:** In **System > Time Settings**, set **NTP Servers** to reachable, approved sources. Do not set a quorum the sources cannot meet. For example, four independent sources can use **NTP Max Clocks** 4, **NTP Min Clocks** 3, and **NTP Min Sane** 2; [Time Settings](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/time-settings) advises changing these only with VergeOS support. Use PTP only with a dedicated physical timing network and interface, an assigned domain, and hardware timestamp support. Review priority (for example, 128), two-step, and DSCP against that design. Restrict timing traffic to approved infrastructure.
 
 **Verify:** Use the check for your mode. In both modes, time alarms clear and node timestamps agree.
 
@@ -221,15 +221,15 @@ Keep authentication, certificate checks, and log timestamps accurate.
 
 ## Related pages
 
-- [Network Rules](../networks/network-rules.md)
-- [Aliases](../networks/aliases.md)
-- [Tracking Network Statistics](../networks/tracking-net-statistics.md)
-- [Port Mirroring](../networks/port-mirroring.md)
-- [VergeOS Authoritative DNS](../networks/authoritative-dns.md)
-- [Internal Networks (General Instructions)](../networks/internal-networks.md)
-- [IPsec Configuration](../vpn/ipsec.md)
-- [WireGuard](../vpn/wireguard-config.md)
-- [Advanced System Settings](../system/advanced-system-settings.md)
-- [Time Settings](../system/time-settings.md)
+- [Network Rules](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/networking/network-rules)
+- [Aliases](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/networking/aliases)
+- [Tracking Network Statistics](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/networking/tracking-net-statistics)
+- [Port Mirroring](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/networking/port-mirroring)
+- [VergeOS Authoritative DNS](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/networking/authoritative-dns)
+- [Internal Networks (General Instructions)](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/networking/internal-networks)
+- [IPsec Configuration](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/vpn/ipsec)
+- [WireGuard](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/vpn/wireguard-config)
+- [Advanced System Settings](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/advanced-system-settings)
+- [Time Settings](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/time-settings)
 - [Site Sync Configuration](https://app.gitbook.com/s/sppYQkyIET58BuAo0kqm/backup-and-dr/sync-configuration)
-- [Configuring a Proxy](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/tenants/configuring-proxy)
+- [Configuring a Proxy](../tenants/configuring-proxy.md)

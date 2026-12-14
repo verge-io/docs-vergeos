@@ -25,7 +25,7 @@ categories:
 
 # Management Access and TLS Hardening
 
-This page covers the certificates, listeners, and trusted root CAs that protect access to the VergeOS management UI. Part of the [Security Baseline](overview.md). Track progress with the [Hardening Checklist](checklist.md).
+This page covers the certificates, listeners, and trusted root CAs that protect access to the VergeOS management UI. Part of the [Security Baseline](README.md). Track progress with the [Hardening Checklist](checklist.md).
 
 {% hint style="info" %}
 Defaults can change between releases. Confirm the current value before you change it.
@@ -110,5 +110,5 @@ Do not add broad roots in case they are needed later.
 
 ## Related pages
 
-- [Server Certificates](../system/certificates.md)
-- [Configuring the Sites Dashboard (Adding Sites)](../system/site-dashboard-add-sites.md)
+- [Server Certificates](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/certificates)
+- [Configuring the Sites Dashboard (Adding Sites)](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/system-administration/site-dashboard-add-sites)

@@ -29,7 +29,7 @@ categories:
 
 # NAS Hardening
 
-This page covers hardening controls for NAS volumes, CIFS (SMB) and NFS shares, volume syncs, and remote volumes. Part of the [Security Baseline](overview.md). Track progress with the [Hardening Checklist](checklist.md).
+This page covers hardening controls for NAS volumes, CIFS (SMB) and NFS shares, volume syncs, and remote volumes. Part of the [Security Baseline](README.md). Track progress with the [Hardening Checklist](checklist.md).
 
 {% hint style="info" %}
 Defaults can change between releases. Confirm the current value before you change it.
@@ -181,10 +181,10 @@ Treat a remote file server as a separate trust domain.
 
 ## Related pages
 
-* [NAS Overview](../nas/overview.md)
-* [Add a NAS Service](../nas/nas-service.md)
-* [Local Volumes](../nas/nas-local-volumes.md)
-* [Remote Volumes](../nas/nas-remote-volumes.md)
-* [Shares](../nas/nas-shares.md)
-* [Volume Syncs](../nas/volume-syncs.md)
-* [NAS Volume Snapshots and Restores](../nas/volume-snapshots-restores.md)
+* [NAS Overview](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/nas/overview)
+* [Add a NAS Service](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/nas/nas-service)
+* [Local Volumes](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/nas/nas-local-volumes)
+* [Remote Volumes](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/nas/nas-remote-volumes)
+* [Shares](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/nas/nas-shares)
+* [Volume Syncs](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/nas/volume-syncs)
+* [NAS Volume Snapshots and Restores](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/nas/volume-snapshots-restores)
