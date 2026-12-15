@@ -1,6 +1,6 @@
 ---
 title: "26.2"
-description: "Release notes for VergeOS 26.2: shared multi-writer disks, updated kernel/OS packages, graphical boot, advanced BGP configuration, PTP support, native vSAN alarms, restored full chassis node replacement."
+description: "Release notes for VergeOS 26.2: shared multi-writer disks, updated kernel/OS packages, graphical boot, advanced BGP configuration, PTP support, native vSAN alarms, full chassis node replacement."
 semantic_keywords:
   - "VergeOS 26.2 release notes new features"
   - "VergeOS shared disks multi-writer clustering"
