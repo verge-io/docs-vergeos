@@ -95,6 +95,59 @@ VergeOS 26.2 is a major feature release. The headline capability is **shared (mu
 - Per-node time-sync status on the time dashboard
 {% endhint %}
 
+## 26.2.4 (December 2026)
+
+### Summary
+
+VergeOS 26.2.4 is a maintenance release with fixes for system snapshots, VM timekeeping and recovery, remote logging, and a set of dashboard and list-page corrections. It also adds support for recent NVIDIA vGPU driver releases.
+
+{% hint style="warning" %}
+**Upgrade Paths to 26.2.4**
+
+Systems on 26.1.6 or later, or on any 26.2 release, can upgrade directly to 26.2.4. Systems on 26.0, or on 26.1 earlier than 26.1.6, must first update to [26.1.8.1](26-1-release-notes.md#id-26.1.8.1-october-2026).
+{% endhint %}
+
+### System Snapshots
+
+- **Restoring a VM snapshot taken in a system snapshot now restores the correct VM.** Snapshots could previously be matched to the wrong VM, restoring one VM with another VM's disks and settings.
+- **Recovering a VM from a system snapshot now keeps the VM's cluster assignment.** The cluster recorded in the snapshot is used when it still exists on the current system. When it can't be matched, for example on a snapshot restored to a different system, the VM recovers on a suitable cluster instead of coming back cluster-less or in the wrong place.
+- Deleting snapshots without permission now shows a clear permissions error. The previous "missing file or directory" message led several customers to open support cases.
+- System snapshots taken before an update are now kept for one day by default on newly deployed systems, leaving more room to roll back after a problematic update. Existing systems keep their current setting.
+
+### Virtualization
+
+- **Editing a VM no longer resets its clock settings.** Previously, saving a VM's settings for any reason silently switched the hardware clock (**RTC Base**) back to the default for the guest's operating system type, throwing Windows and domain-joined guest clocks off at the next power cycle.
+- **Powering off a VM no longer interrupts another VM's networking.** After a NIC was removed from a running VM, its interface name could be reassigned to a different VM on the same node. Powering the first VM off then deleted the interface the second VM was using.
+- Windows guests no longer log false clock-change alarms. Guests that write their own clock could trigger "VM clock has changed" messages even though the clock was correct the whole time. When a real offset is logged it now states ahead or behind rather than a raw signed number, and the log notes when the clock comes back in sync.
+- Cloned VMs now inherit **Allow Export** and **Migration Method** from the source VM instead of resetting to defaults.
+
+### Platform & Drivers
+
+- Added support for NVIDIA vGPU drivers 21.0, 20.4, 20.3, 20.2, 19.8, 19.7 and 19.6, and GRID 21.1, and fixed an installation issue with the vGPU 19.7 driver.
+- TSO is now disabled on Broadcom `bnx2x` adapters in addition to GRO and LRO, addressing throughput problems with these cards.
+- Files in `/tmp` are no longer removed on running systems.
+
+### Networking
+
+- Remote syslog forwarding over TCP now reconnects on its own after a node reboot or failover, instead of staying down until the setting was re-saved.
+
+### Backup & DR (oVirt)
+
+- Fixed search, filtering, sorting, and paging on the oVirt list pages, including checkpoints, backups, and image transfers. Search fields on these pages previously had no effect.
+- Pagination, search filters, and sorting are now honored on all oVirt collection endpoints, including the tags and datacenter storage domains collections.
+
+### User Interface
+
+- Fixed shift-click range selection on list pages selecting everything below the clicked row instead of stopping at it.
+- Fixed the Cluster page inside a tenant no longer showing the tenant's nodes.
+- Fixed the New Volume Sync form opened from the NAS menu showing empty source and destination volume dropdowns.
+- Fixed a vSAN diagnostics integrity check run with Monitor Progress freezing the page behind a loading screen until the check finished.
+- Fixed the NFS Clients query in NAS diagnostics always failing with a query error.
+
+### Authentication & Access
+
+- Applications using OpenID Connect can now receive a verified-email flag in their tokens, configured per system.
+
 ## 26.2.3 (November 2026)
 
 ### Summary
@@ -152,7 +205,6 @@ Systems on 26.1.6 or later, or on any 26.2 release, can upgrade directly to 26.2
 
 ### System & Logging
 
-- Remote syslog forwarding over TCP now reconnects after a node reboot or failover instead of staying down until the setting is re-saved.
 - The login dashboard now shows the external IP addresses used for API/UI access.
 
 ### User Interface
