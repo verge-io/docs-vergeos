@@ -91,22 +91,31 @@ Administrators migrating from VMware or Nutanix often notice that VergeOS report
 
 **Symptom:** VergeOS shows a VM using 8 GB of RAM, but the guest OS task manager shows only 2 GB in use.
 
-**Explanation:** VergeOS displays **allocated** memory — the physical RAM reserved on the host for that VM. When you assign 8 GB to a VM, the hypervisor immediately reserves 8 GB of physical memory, regardless of what the guest is actively consuming. This is the real resource commitment on the host.
+**Explanation:** VergeOS displays **allocated** memory — the physical RAM reserved on the host for that VM. When you assign 8 GB to a VM, the hypervisor reserves 8 GB of physical memory when the VM powers on, regardless of what the guest is actively consuming. This is the real resource commitment on the host.
 
-### No Memory Ballooning
+### Memory Ballooning Is Optional
 
-Unlike platforms that rely on memory ballooning to reclaim unused guest memory, **VergeOS intentionally does not use ballooning**. This design choice provides:
+Many platforms balloon guest memory by default to reclaim unused memory. **VergeOS does not balloon VM memory by default.** Each VM keeps its full allocation. This design choice provides:
 
 - **Predictable performance** — no balloon driver overhead or surprise memory pressure
 - **Simplified capacity planning** — allocated = committed; no guessing about overcommit ratios
 - **Enhanced reliability** — no risk of balloon-induced OOM conditions inside guests
 - **Accurate migration sizing** — what you allocate is what you need on the destination host
 
+Starting in VergeOS 27.1, you can turn on [memory ballooning](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/virtual-machines/memory-ballooning) for individual VMs. Set **RAM Adjustment** to ***Ballooning***, then lower the VM's **Min RAM** value to reclaim memory from the running VM. The memory changes only when you change **Min RAM**.
+
+Ballooning keeps the capacity-planning and migration benefits above, because the cluster RAM meter and VM placement still count a ballooned VM's full **RAM** value. A VM with 8 GB of RAM that is ballooned down to 2 GB still counts as 8 GB. The VM dashboard shows the RAM that the guest reports, which can be less than the VM's **RAM** value.
+
+{% hint style="warning" %}
+If you lower **Min RAM** below what the guest needs, the guest can become slow or crash. Check the free memory in the guest before you lower **Min RAM**.
+{% endhint %}
+
 ### Capacity Planning Best Practices
 
 | Metric                       | Where to Check                             | What It Means                         |
 | ---------------------------- | ------------------------------------------ | ------------------------------------- |
 | **VM Allocated RAM**         | VM Dashboard                               | Physical RAM reserved for this VM     |
+| **VM Min RAM** (27.1+)       | VMs list (hidden column)                   | Balloon floor for a ballooned VM      |
 | **Guest Active RAM**         | Inside guest OS (Task Manager / `free -h`) | What the guest is actually using      |
 | **Node Available RAM**       | Node Dashboard → Memory                    | How much host RAM remains unallocated |
 | **Cluster Target Max RAM %** | System → Settings → Advanced               | Threshold for VM placement decisions  |
@@ -114,7 +123,7 @@ Unlike platforms that rely on memory ballooning to reclaim unused guest memory, 
 {% hint style="success" %}
 **Right-Sizing VMs**
 
-Because VergeOS allocates the full amount, right-sizing VM memory is more important than on platforms with ballooning. Start with conservative allocations and increase only when guest monitoring shows sustained high usage.
+Because VergeOS plans capacity on the full allocation, even for ballooned VMs, right-sizing VM memory is more important than on platforms that plan on ballooned memory. Start with conservative allocations and increase only when guest monitoring shows sustained high usage. In VergeOS 27.1 and later, [hot-plug RAM](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/virtual-machines/hot-plug-ram) can add memory to a running VM without a power cycle. To compare hot-plug RAM and ballooning, see [Hot-Plug RAM vs. Memory Ballooning](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/virtual-machines/hotplug-ram-vs-ballooning).
 {% endhint %}
 
 ---

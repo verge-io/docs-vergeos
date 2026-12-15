@@ -156,6 +156,7 @@
 * [Importing VMs from Uploaded Media Images](product-guide/virtual-machines/import-from-upload.md)
 * [Importing VMs from VMware Service Backup Jobs](product-guide/virtual-machines/import-from-vmware.md)
 * [Live Migrations](product-guide/virtual-machines/live-migrations.md)
+* [Memory Ballooning](product-guide/virtual-machines/memory-ballooning.md)
 * [Optimize a vDisk with Large Files](product-guide/virtual-machines/vdisk-large-files.md)
 * [Virtual Machine Management (VergeHV)](product-guide/virtual-machines/overview.md)
 * [Sharing Data Between Virtual Machines](product-guide/virtual-machines/sharing-data-between-vms.md)
