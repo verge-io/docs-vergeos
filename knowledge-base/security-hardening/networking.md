@@ -96,7 +96,7 @@ Keep IPv6 paths from bypassing the network policy.
 
 **Default:** `ipv6_enabled` is false.
 
-**Configure:** In **System > Settings > Advanced Settings**, keep `ipv6_enabled` false unless the platform must route IPv6. This setting is a kernel boot option, so a change takes effect only after each node restarts. If you turn it on, add equivalent IPv6 firewall, management, and DNS controls.
+**Configure:** In **System > Settings > Advanced Settings**, keep `ipv6_enabled` false unless the platform must route IPv6. This setting is a kernel boot option, so a change takes effect only after each node restarts. If you turn it on, filter IPv6 upstream of VergeOS. Network rules apply to IPv4 traffic only and do not filter IPv6.
 
 **Verify:** Test management access and traffic between zones over IPv6. This setting does not block IPv6 between guests on the same layer 2 segment, so test guest traffic separately.
 

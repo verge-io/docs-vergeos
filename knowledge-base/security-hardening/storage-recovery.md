@@ -107,12 +107,12 @@ A completed snapshot or sync does not prove you can recover.
 **Default:** No restore schedule or recovery target exists.
 
 {% hint style="danger" %}
-Do not use a full system restore as a recovery drill. It rolls back the whole system, and it is supported only on the system that took the snapshot. You cannot restore one system over another. At the final confirmation, **Proceed** starts the restore immediately. If you do nothing, the restore starts by itself after 60 seconds. To stop it, click **Cancel** within those 60 seconds. After the restore starts, with **Auto Reboot All Nodes** selected (the default), every node resets and you cannot stop the restore.
+Do not use a full system restore as a recovery drill. It rolls back the whole system, and it is supported only on the system that took the snapshot. You cannot restore one system over another. **Proceed** on the restore dialog does not start the restore. It opens a final **Are you sure?** confirmation. Click **Yes** to start the restore or **No** to cancel it. If no one responds within 60 seconds, the request expires and nothing is restored. After you click **Yes**, with **Reboot all nodes after restore** selected (the default), every node resets and you cannot stop the restore.
 {% endhint %}
 
 **Configure:** Schedule restores of representative VMs, volumes, and applications, for example quarterly. If disaster recovery is in scope, plan a separately approved failover exercise, for example yearly. Document identity, network, and DNS cutover, and how you protect the recovered primary.
 
-For routine drills, restore selected VMs or tenants from a system snapshot. A selective restore creates a copy and leaves the original in place. Test a full system restore only on a disposable system, from its own snapshot. Clear **Auto Reboot All Nodes** if you must control when the nodes restart.
+For routine drills, restore selected VMs or tenants from a system snapshot. A selective restore creates a copy and leaves the original in place. Test a full system restore only on a disposable system, from its own snapshot. Clear **Reboot all nodes after restore** if you must control when the nodes restart.
 
 **Verify:** A restored test dataset passes integrity checks within the recovery objective. Record the release, source snapshot, target, and cleanup.
 

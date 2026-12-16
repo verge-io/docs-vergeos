@@ -37,7 +37,7 @@ Clients must authenticate the management hostname before they send credentials.
 
 **Default:** Installation creates a self-signed certificate. HTTPS uses port 443.
 
-**Configure:** In **System > Certificates**, click **New**. Select **Manual** and enter the certificate, private key, and issuing chain, or select **Let's Encrypt** to issue through an approved ACME service. Cover every management and tenant hostname. Keep the default local access certificate. Set an expiry alert, for example 30 days before expiration. Make sure ACME challenge access does not expose the management UI.
+**Configure:** In **System > Certificates**, click **New**. Select **Manual** and enter the certificate, private key, and issuing chain, or select **Let's Encrypt** to issue through an approved ACME service. Cover every management and tenant hostname. Keep the default local access certificate. Set an expiry alert, for example 30 days before expiration. Let's Encrypt uses HTTP validation, and the management UI serves the challenge on port 80. The CA must reach port 80 on the management address from the internet (see TLS03).
 
 **Verify:** From each supported client, confirm the chain, hostname, lifetime, and SNI. A wrong CA or hostname must fail before credentials are sent. Check the certificate with strict parsing:
 
@@ -80,12 +80,16 @@ First find out if anything depends on port 80, such as ACME HTTP validation for 
 If nothing depends on port 80:
 
 1. In **System > Certificates > Listeners**, edit the HTTP listener and clear **Enabled**.
-2. In the External network's **Rules**, remove the port 80 rules and click **Apply Rules**.
+2. In the External network's **Rules**, edit the **System UI** rule, and the **System UI External** rule if it exists. Change **Destination Ports** from `443,80` to `443`, then click **Apply Rules**.
 
 If an approved dependency needs port 80:
 
 1. Keep the HTTP listener enabled. If you disable it, certificate renewal fails.
-2. In the External network's **Rules**, keep only the port 80 rule that the dependency needs. Remove the other port 80 rules and click **Apply Rules**.
+2. Keep `443,80` in the **System UI** rule's **Destination Ports**. Port 80 has no separate rule. A source restriction on this rule (see NET01) applies to both ports.
+
+{% hint style="warning" %}
+On systems installed with a service provider IP list, VergeOS re-creates the **System UI External** rule with ports `443,80` when the controller restarts. After each restart, confirm the rule still matches your change.
+{% endhint %}
 
 **Verify:**
 

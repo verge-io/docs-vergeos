@@ -46,9 +46,9 @@ An off-cluster copy keeps security events safe from a compromised platform admin
 
 ## AUD02: Capture node logs and preserve trustworthy timestamps
 
-**Default:** Node log capture has no explicit default. NTP uses `0.pool.ntp.org` through `3.pool.ntp.org`.
+**Default:** **Capture System Logs** is on for physical nodes and off for virtual nodes. NTP uses `0.pool.ntp.org` through `3.pool.ntp.org`.
 
-**Configure:** In **Infrastructure > Nodes**, edit each node and keep **Capture System Logs** on. In **System > Time Settings**, use approved, reachable time sources (see NET13 in [Networking Hardening](networking.md)).
+**Configure:** In **Infrastructure > Nodes**, edit each node and keep **Capture System Logs** on. This setting copies the node's system journal into the VergeOS node logs so you can review them in the UI. It does not control remote forwarding. Every node forwards its logs to the server set in `remote_syslog_server` (AUD01), whether or not capture is on. In **System > Time Settings**, use approved, reachable time sources (see NET13 in [Networking Hardening](networking.md)).
 
 **Verify:** Confirm logs from each node reach the collector with matching timestamps. In **System > Time Settings**, confirm each node shows as synchronized. Check the actual time peers. In NTP mode, node 1 uses the external sources, and the other nodes use node 1. In PTP mode, each node synchronizes through the PTP domain (see NET13). One status sample does not prove time service behavior.
 

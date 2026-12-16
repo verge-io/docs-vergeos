@@ -123,9 +123,9 @@ If **Enable NFSv4** is on, the service also exports `/mnt`, which contains every
 
 ## NAS07: Enable NAS antivirus and quarantine handling
 
-**Default:** Antivirus and on-access scanning are off. **Infected File Action** is **Move file to quarantine**.
+**Default:** Antivirus is off on the NAS service and on each volume. On-access scanning is off. **Infected File Action** is **Move file to quarantine**.
 
-**Configure:** In the volume **Antivirus** settings, turn on antivirus, keep **Infected File Action** at **Move file to quarantine**, and schedule scans. Fix any failed on-access check before you rely on on-access scanning.
+**Configure:** First turn on antivirus for the NAS service. On the NAS service, click **Edit Antivirus Settings** and select **Enabled**. Give the NAS service at least 8 GB of RAM. Volume antivirus settings have no effect while the service setting is off, because no scanner runs. Then, in the volume **Antivirus** settings, turn on antivirus, keep **Infected File Action** at **Move file to quarantine**, and schedule scans. Fix any failed on-access check before you rely on on-access scanning.
 
 **Verify:** Put an EICAR test file and a clean file on a test share and run a manual scan. Signatures are current. The EICAR file moves to quarantine; the clean file is unchanged. Turning on antivirus does not restrict access to the quarantine folder. Test each enabled CIFS and NFS share, and confirm that none gives users access to it.
 

@@ -57,7 +57,7 @@ Do not rely on the global setting alone to cover existing accounts. Confirm that
 
 Email is the default factor. Make sure each local user with MFA has a valid email address, or the user cannot sign in.
 
-**Verify:** Sign in from a new browser session as a normal user that existed before the change. A login with only a password fails. Test HTTP Basic authentication and each external authentication source separately. A TOTP code that was already used must fail.
+**Verify:** Sign in from a new browser session as a normal user that existed before the change. A login with only a password fails. Test HTTP Basic authentication and each external authentication source separately.
 
 ## IAM02: Limit MFA device trust
 

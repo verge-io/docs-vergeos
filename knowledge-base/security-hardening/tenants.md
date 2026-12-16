@@ -51,12 +51,17 @@ Defaults can change between releases. Confirm the current value before you chang
 **Default:** Depends on the tenant's networks and upstream connections.
 
 {% hint style="warning" %}
-**Isolate Network** blocks network traffic only. It does not freeze storage or remove a compromise. Do not test it on a production tenant.
+**Enable Isolation** powers off the tenant's network. It does not disconnect Layer 2 networks granted to the tenant, freeze storage, or remove a compromise. Do not test it on a production tenant.
 {% endhint %}
 
-**Configure:** Keep tenant network rules, permissions, quotas, and service exposure current. Document when to use **Isolate Network** and how to restore the network.
+**Configure:** Keep tenant network rules, permissions, quotas, and service exposure current. Document when to isolate a tenant and how to restore it. For full containment, use both steps:
 
-**Verify:** On a disposable tenant, run **Isolate Network**. Traffic that worked before is blocked. Record the guest power state and whether guest storage writes continue. After you restore the network, traffic returns.
+1. On the tenant, select **Network > Enable Isolation**.
+2. In **Network > Layer2 Networks**, select the tenant's Layer 2 networks and click **Disable**.
+
+To restore, select **Network > Disable Isolation** and enable the Layer 2 networks again. **Disable Isolation** powers the network back on only if the tenant is running.
+
+**Verify:** On a disposable tenant, enable isolation and disable its Layer 2 networks. Traffic that worked before is blocked, including traffic on Layer 2 networks. Record the guest power state and whether guest storage writes continue. After you restore the network, traffic returns.
 
 ## Related pages
 

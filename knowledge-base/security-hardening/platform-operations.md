@@ -41,11 +41,11 @@ Do not manually replace packaged components or stop appserver, vSAN, or service 
 
 **Configure:**
 
-1. In **System > Updates > Edit Settings**, keep **Auto Check For Updates** on. Keep **Auto Update** and automatic reboots off unless a change process governs them. Use **Warm Reboot (Fast)** only if you tested it.
+1. In **System > Updates > Edit Settings**, keep **Auto Check For Updates** on. Keep **Auto Update** off unless a change process governs it. **Auto Update** downloads and installs updates at **Update Time** and reboots the nodes without confirmation. Use **Warm Reboot (Fast)** only if you tested it.
 2. Before each update, review the release notes and pre-install checks, and confirm cluster and tenant health.
 3. Turn on **Take System Snapshot on Update**. Its snapshot expires after 6 hours by default. Set a longer expiration if your checks take longer, for example 24 to 72 hours.
 4. Keep spare capacity. Keep **Max vSAN Usage Percentage** at 80, the default.
-5. Update multiple clusters in stages.
+5. Update multiple clusters in stages. **Multi-Cluster Update** is on by default and lets multiple clusters update at the same time. Clear it.
 
 **Verify:** In **System > Updates**, confirm the version and status. After an update, confirm the pre-update recovery point exists and storage, VMs, networks, and applications are healthy. These checks do not prove that a rollback works.
 
