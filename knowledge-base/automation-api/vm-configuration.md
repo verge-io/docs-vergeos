@@ -512,7 +512,7 @@ The `allow_hotplug` setting enables hot-adding and hot-removing **drives and NIC
 
 - **Drives**: Can be added/removed on the fly (guest OS must support it; Virtio-SCSI recommended)
 - **NICs**: Can be added/removed on the fly (widely supported by guest operating systems)
-- **CPU/RAM**: Changes always require a VM power cycle
+- **CPU/RAM**: Changes always require a VM power cycle, except adding CPU cores to a VM with **CPU Hotplug** enabled (VergeOS 27.1 and later). Edit the running VM and raise its cores, up to its **Max Cores**. See [CPU Hotplug](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/virtual-machines/cpu-hotplug)
 
 See [VM Hot-Plug Capabilities](../tenants/vm-hotplug-capabilities.md) for complete details.
 {% endhint %}

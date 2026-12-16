@@ -41,13 +41,14 @@ The **Allow Hotplug** setting on a VM (enabled by default) controls whether driv
 | **Drives** | Yes | Guest OS must support hot-add; Virtio-SCSI interface recommended |
 | **NICs** | Yes | Widely supported by modern guest operating systems |
 | **Drive Resize** | Yes | Virtio-SCSI drives can be expanded without power cycle; guest OS may need to rescan or extend filesystem |
+| **CPU Cores (add)** | Yes | Requires the VM's **CPU Hotplug** setting (VergeOS 27.1 and later); cores can be added up to the VM's **Max Cores**. See [CPU Hotplug](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/virtual-machines/cpu-hotplug) |
 
 ### What Requires a Power Cycle
 
 | Resource | Power Cycle Required | Notes |
 |----------|---------------------|-------|
 | **RAM** | Yes | Memory changes always require VM to be powered off and back on |
-| **CPU Cores** | Yes | Core count changes always require a power cycle |
+| **CPU Cores** | Yes | Reducing cores always requires a power cycle. Adding cores requires a power cycle unless **CPU Hotplug** is enabled on the VM |
 | **Console Type** | Yes | VNC/Spice/Serial changes take effect on next power on |
 | **Video Card** | Yes | Video adapter changes require power cycle |
 | **Machine Type** | Yes | Chipset changes require power cycle |
@@ -122,9 +123,9 @@ While tenant node resources can be changed on the fly, the resources must actual
 
 | Component | RAM | CPU | Drives | NICs |
 |-----------|-----|-----|--------|------|
-| **VM** | Power cycle | Power cycle | Hot-plug | Hot-plug |
+| **VM** | Power cycle | Add: hot-plug (with **CPU Hotplug**)<br>Remove: power cycle | Hot-plug | Hot-plug |
 | **Tenant Node** | Live change | Live change | N/A | N/A |
 
-For VMs, plan RAM and CPU requirements before powering on, as changes require a power cycle. Drives and NICs can be adjusted on the fly.
+For VMs, plan RAM and CPU requirements before powering on, as changes require a power cycle. The exception is adding CPU cores to a VM with **CPU Hotplug** enabled, up to its **Max Cores**. Drives and NICs can be adjusted on the fly.
 
 For tenants, resources can be adjusted at any time without service interruption, making it easy to scale tenant environments as needs change.

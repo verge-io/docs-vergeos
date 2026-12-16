@@ -149,6 +149,7 @@
 
 ## Virtual machines
 
+* [CPU Hotplug](product-guide/virtual-machines/cpu-hotplug.md)
 * [Creating Virtual Machines (VMs)](product-guide/virtual-machines/creating-vms.md)
 * [VergeOS Guest OS Compatibility](product-guide/virtual-machines/guest-os-compatibility.md)
 * [Importing VMs from a NAS Volume](product-guide/virtual-machines/import-from-nas.md)

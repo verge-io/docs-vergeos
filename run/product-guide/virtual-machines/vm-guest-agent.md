@@ -31,6 +31,8 @@ tags:
 
 The guest agent is a program installed inside the guest OS allowing the host to run commands within the VM. This allows consistent, reliable backups by freezing the guest file system before snapshots and proper shutdown of a guest without reliance on ACPI, policies, etc.
 
+On Linux VMs with [CPU Hotplug](cpu-hotplug.md) enabled, the guest agent also brings hot-added CPU cores online in the guest automatically.
+
 ## Requirements
 
 * Enable the guest agent for the VM

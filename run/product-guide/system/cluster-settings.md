@@ -150,6 +150,7 @@ This section configures compute resource policies for your cluster.  These setti
  - If any running workloads (e.g. VMs) are using more cores than this limit, they will be unable to migrate after the setting is lowered.
 - In nearly all cases, this value **should not exceed** the number of cores available within a **single CPU socket**.
 - **This value should never exceed the total number of physical cores in a single node**
+- For VMs with [CPU Hotplug](../virtual-machines/cpu-hotplug.md) enabled, the VM's **Max Cores** can't be set higher than this value.
 {% endhint %}
 
 3. **Target max ram pct (default 80):** Specifies the maximum percentage of physical RAM that a cluster node should use under normal conditions.  This threshold helps prevent over-allocation from new workloads. However, it may be exceeded in special circumstances such as failover or workload migration to maintain service continuity. 

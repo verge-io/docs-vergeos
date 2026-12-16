@@ -133,6 +133,7 @@ When a node fails or enters maintenance:
 
 * All VMs must fit on remaining nodes
 * Each VM must fit within the "Max cores per machine" setting
+* For VMs with CPU hotplug enabled, plan for the VM's **Max Cores**, not just its current cores, since cores can be added while the VM runs
 * VMs with many vCPUs may become stranded if no single node can host them
 
 {% hint style="warning" %}

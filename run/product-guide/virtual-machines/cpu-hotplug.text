@@ -1,0 +1,22 @@
+- new feature 27.1
+- per VM - must enable the "CPU Hotplug" option under "Advanced" (expand first)
+- CPU Hotplug on: increasing the VM's core count while running applies live — no restart. Decreasing sets the usual needs-restart flag.
+- CPU and RAM changes while running are made through Edit VM (see How to verify). Hotplug CPU and Adjust RAM also exist as actions, but they are only reachable through the API and the tasks engine — they do not appear in the VM's Actions menu.
+- Max Cores setting - only visible when CPU hotplug enabled - defaults to the VM's core setting - when set at same as VM's cores setting - no hotplug add would be possible
+- Max cores setting cannot be changed while the VM is powered on
+- Max cores setting cannot be set above the max cores per machine cluster setting (at time of edit)
+- When hotplug add cores, the VM log shows per-core hotplug lines
+- Power cycle: the VM boots with the adjusted core/RAM values.
+- Clone the VM: the hotplug options carry over.
+- to hotplug add you edit the running VM and raise the "Cores" setting for the VM
+- If the guest agent supports it (Linux qemu-ga), VergeOS onlines hot-added CPUs automatically right after the plug. Windows guests online them natively. Agent-less Linux guests get a resolvable "Hot-Added CPUs Offline In Guest" alarm with the exact manual command - the alarm auto-clears once the CPUs are online or the VM powers off, and resolving it acknowledges.
+- Live-hotplugged cores survive migration: the destination rebuilds the same CPU set. A power cycle or guest reset returns the VM to its configured Cores.
+- The VM detail CPU row shows "(N Max)" and, when the guest reports fewer online than running, "(N online in guest)".
+- CPU hotplug (checkbox) and max cores fields can be optionally selected to display on Virtual Machines list
+- max cores setting displays on the vm dashboard in parentheses in the "CPU:" field - ex: 2 cores, AMD EPYC Processor (6 max)
+- lowering Cores while running is refused with "Hotplug cannot remove cores; power cycle the VM to reduce its Cores". 
+- coupled Max Cores auto-raise with a Cores change, decoupled Cores cannot exceed the VM's Max Cores; raise Max Cores first
+- include how to check a hotplug add operation within the guest (win and linux)
+- is hotplug add cpu ever not recommended? or reboot as soon as possible recommended
+- windows and linux versions that this could be supported on
+- With a guest agent that supports CPU onlining (qemu-ga on Linux) the new CPUs come online automatically (log: "Asking the guest agent to online CPUs N-M", then guest nproc catches up). If the agent cannot online them - or never reports their state within Feature minutes - the guest_cpus_offline alarm appears and clears when the VM powers off. Also offline a hot-added CPU inside the guest (echo 0 > /sys/devices/system/cpu/cpuN/online): the offline alarm appears within about a minute naming how many are offline, and clears within about a minute of onlining the CPU again. The online count is readable on the machine_status row and in the VM dashboard status (guest_cores_online), and the VM detail page shows (N online in guest) on the CPU row whenever the guest count differs from the running count.

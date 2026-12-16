@@ -164,13 +164,14 @@ VergeOS supports modifying certain VM hardware while the VM is running, controll
 | **Drives**       | Yes       | Guest OS must support hot-add; Virtio-SCSI recommended |
 | **NICs**         | Yes       | Widely supported by modern guest operating systems     |
 | **Drive Resize** | Yes       | Virtio-SCSI drives can be expanded without power cycle |
+| **CPU Cores (add)** | Yes    | Requires **CPU Hotplug** on the VM (27.1+); up to the VM's **Max Cores** |
 
 ### What Requires a Power Cycle
 
 | Resource         | Notes                                                 |
 | ---------------- | ----------------------------------------------------- |
 | **RAM**          | Memory changes always require VM power off and on     |
-| **CPU Cores**    | Core count changes always require a power cycle       |
+| **CPU Cores**    | Removing cores always requires a power cycle; adding cores does too unless **CPU Hotplug** is enabled |
 | **Console Type** | VNC/SPICE/Serial changes take effect on next power on |
 | **Video Card**   | Video adapter changes require power cycle             |
 | **Machine Type** | Chipset changes require power cycle                   |
@@ -179,7 +180,7 @@ VergeOS supports modifying certain VM hardware while the VM is running, controll
 {% hint style="info" %}
 **Nutanix Bridge**
 
-Coming from Nutanix AHV? VergeOS hot-plug works on drives and NICs for VMs; for live CPU/RAM resizing, use **tenant nodes** — the parent system can adjust a tenant node's cores and RAM without restarting the workloads running inside it.
+Coming from Nutanix AHV? VergeOS hot-plug works on drives and NICs for VMs, and VMs with **CPU Hotplug** enabled can have cores added while running. For other live CPU/RAM resizing, use **tenant nodes** — the parent system can adjust a tenant node's cores and RAM without restarting the workloads running inside it.
 {% endhint %}
 
 ## Creating a VM from a Clone
