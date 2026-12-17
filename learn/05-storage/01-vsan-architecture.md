@@ -153,6 +153,12 @@ Encryption is transparent to VMs and applications — they read and write data n
 
 To verify encryption status: navigate to **Nodes > Node 1 > Drives**, double-click the first drive, and check the **Encrypted** checkbox.
 
+{% hint style="info" %}
+**Performance**
+
+Encryption can decrease storage performance, depending on the hardware. The effect is larger on HCI nodes with high CPU use and on very fast NVMe storage. For performance details, see [vSAN Encryption Information](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/storage-vsan/vsan-encryption-information).
+{% endhint %}
+
 ## Redundancy Models
 
 vSAN maintains multiple copies of every data block to protect against hardware failures. Redundancy is configured at the **system level** and applies **per tier** — not per VM or per storage container.

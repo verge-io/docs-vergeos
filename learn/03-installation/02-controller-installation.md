@@ -120,6 +120,12 @@ Port bonding (LAG/LACP) should **not** be used for Core Fabric networks. VergeOS
 Encryption selection is **not reversible** post-install. Changing from encrypted to unencrypted (or vice versa) requires a full system reinstall. Make this decision carefully.
 {% endhint %}
 
+{% hint style="info" %}
+**Performance**
+
+Encryption can decrease storage performance, depending on the hardware. The effect is larger on HCI nodes with high CPU use and on very fast NVMe storage.
+{% endhint %}
+
 #### Disk Selection and Tier Assignment
 
 22. **Select vSAN drives** -- All detected drives are displayed and selected by default (marked with an asterisk). Deselect any drives that should be excluded:

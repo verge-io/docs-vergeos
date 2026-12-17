@@ -109,6 +109,12 @@ Before you proceed with the installation please make sure you've reviewed the fo
     * **DHCP:** An entry of blank or "dhcp" allows the network to receive an external DHCP address. Using DHCP will limit the network to a single IP address; this is typically only appropriate for test/evaluation systems or storage-only systems. If DHCP is selected, you will also be prompted for the name/domain to be used by this DHCP client.
 16. Configure **Encryption settings**. (optional, at-rest encryption).
 
+{% hint style="info" %}
+**Performance**
+
+Encryption can decrease storage performance, depending on the hardware. The effect is larger on HCI nodes with high CPU use and on very fast NVMe storage.
+{% endhint %}
+
 * If encryption is selected, you will be prompted for an **AES256 encryption key passphrase**. Passphrase must be between 8 and 64 characters.
 *   Optionally, you can **write the generated encryption key to a USB drive/dedicated device**. Before selecting "Yes" to this option you must ensure the USB drive/dedicated storage device is plugged in. On the next screen, **verify the intended device is selected before hitting < OK >.**
 

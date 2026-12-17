@@ -258,6 +258,12 @@ Several decisions must be made before installation because they cannot be easily
 
 VergeOS supports **AES-256 at-rest encryption** for the vSAN. This decision is made during installation and **cannot be changed post-install** -- switching from encrypted to unencrypted (or vice versa) requires a full reinstall.
 
+{% hint style="info" %}
+**Performance**
+
+Encryption can decrease storage performance, depending on the hardware. The effect is larger on HCI nodes with high CPU use and on very fast NVMe storage.
+{% endhint %}
+
 If enabling encryption:
 
 - Prepare an encryption key passphrase (8--64 characters)
