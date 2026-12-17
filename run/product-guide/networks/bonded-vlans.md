@@ -5,7 +5,7 @@ semantic_keywords:
   - "bonded VLAN tagged network configuration"
   - "virtual layer NIC bonding VergeOS"
   - "network redundancy failover bond interface"
-  - "VLAN bond external maintenance network"
+  - "VLAN bond external network"
 use_cases:
   - configure_bonded_vlan_network
   - enable_nic_failover_redundancy
@@ -66,7 +66,11 @@ If you make the change remotely, have physical console or IPMI access open and r
 ### Bonding Configuration
 
 1. Select the **Enable Bonding** option.
-2. Under **Bond Interfaces:**  Select specific physical networks for the bond.
+2. Under **Bond Interfaces**, select the physical networks for the bond, or select **All** to include every physical network.
+
+    {% hint style="warning" %}
+    If you select **All**, every physical network becomes a bond interface, and each one's switch ports must carry the VLAN tag. A physical network without the VLAN in the bond causes the connectivity drops described under Troubleshooting. Select specific networks unless you know every physical network carries the VLAN.
+    {% endhint %}
 3. Select **Bond Mode** (Version 26.2 and later; prior versions automatically use active-backup mode for virtual layer bonding.)
 
 {% hint style="danger" %}
@@ -91,26 +95,33 @@ If you make the change remotely, have physical console or IPMI access open and r
 **Primary Bond Interface Selection**
 - This only applies to *Active Backup*, *Balance TLB*, and *Balance ALB* modes.
 - In *Active Backup* mode, selected interface carries all traffic whenever it is available.
-- When left at *--None--*, the system automatically selects a primary interface each time the external network is started.
+- When left at ***-- None --***, the system automatically selects a primary interface each time the external network is started.
 
 {% endhint %}
 
-5. Optionally, adjust the link failure and recovery settings. The defaults work for most environments.
-   - **MII link monitoring (ms)**: How often the bond checks each bond interface's link state.  Setting it to **0** turns off MII link monitoring.
+5. If **Bond Mode** is ***Balance XOR***, ***Balance TLB***, or ***Balance ALB***, select a **Transmit Hash Policy** (version 26.2 and later). The policy controls how the bond spreads outgoing traffic across bond interfaces. Each flow stays on one interface, so a single flow never gets more than one link's bandwidth.
+   - ***layer2*** (default): Uses source and destination MAC addresses. All traffic to the same next-hop device (for example, the upstream gateway) uses one interface, so it gives little load balancing on a routed External network.
+   - ***layer2+3***: Uses MAC and IP addresses. Traffic to different IP hosts can use different interfaces.
+   - ***layer3+4***: Uses IP addresses and TCP/UDP ports. Separate connections, even to the same host, can use different interfaces. This gives the most even spread.
+   - ***encap2+3***: Same as ***layer2+3***, but uses the inner headers of encapsulated (tunneled) traffic, such as VXLAN.
+   - ***encap3+4***: Same as ***layer3+4***, but uses the inner headers of encapsulated traffic.
+
+6. Optionally, adjust the link failure and recovery settings. The defaults work for most environments.
+   - **MII Link Monitoring (ms)**: How often the bond checks each bond interface's link state.  Setting it to **0** turns off MII link monitoring.
    - **Bond Up Delay (ms)**: How long a recovered link must stay up before the bond uses it again. A higher value keeps a flapping link from being put back into service too soon.
    - **Bond Down Delay (ms)**: How long to wait after a link failure before the bond stops using that link.
 
 
   For other fields on this form, see KB article: [How to Create an External Network](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/networking/create-external-network).
 
-6. Click **Submit.**
+7. Click **Submit.**
 
 
 {% hint style="warning" %}
 **Restarting the network applies the bond.** If the new settings break the External network, you'll lose remote access to the VergeOS UI. Restart the network from the node console or IPMI, or have console access open and ready, so you can revert the settings right away.
 {% endhint %}
 
-7. Click **Restart** in the top banner (on the network dashboard) to apply the bond.
+8. Click **Restart** in the top banner (on the network dashboard) to apply the bond.
 
 
 
@@ -127,7 +138,7 @@ If you make the change remotely, have physical console or IPMI access open and r
 ### Bond Failover Testing
 
 1. Navigate to the modified network dashboard
-2. Select **NICs** to view the network adapters
+2. Scroll to the **NICs** section, which lists the bond interfaces and their status.
 3. Test failover/redundancy:
 {% hint style="danger" %}
 
