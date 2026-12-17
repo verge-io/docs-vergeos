@@ -102,6 +102,7 @@
 * [Licensing and Software Updates](product-guide/system/update-settings.md)
 * [USB Passthrough](product-guide/system/usb-passthrough.md)
 * [Users and Groups](product-guide/system/users-groups.md)
+* [VRS Workload Balancing](product-guide/system/vrs-workload-balancing.md)
 
 ## NAS
 
