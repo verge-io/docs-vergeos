@@ -102,6 +102,8 @@ Check the vendor instructions for your database version before you change a sett
 
 ### Microsoft SQL Server
 
+For SQL Server on Windows, check [disk settings, memory, and drivers](../system-administration/database-best-practices.md).
+
 If SQL Server spends more time waiting for log writes (`WRITELOG`), check the log disk with [Microsoft's I/O diagnostic queries](https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/performance/troubleshoot-sql-io-performance). If the log grows repeatedly at peak times, [preallocate space for the log](https://learn.microsoft.com/en-us/sql/relational-databases/logs/manage-the-size-of-the-transaction-log-file). Set `FILEGROWTH` in fixed increments.
 
 ### PostgreSQL
