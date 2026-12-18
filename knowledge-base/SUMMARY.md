@@ -63,6 +63,7 @@
   * [Enabling Windows Previous Versions (Shadow Copy) on NAS CIFS Shares](storage-vsan/how-to-enable-win-previous-versions-cifs-share.md)
   * [NAS Volume Browser API Reference](storage-vsan/nas-volume-browser-api.md)
   * [Preferred Tier Usage](storage-vsan/preferred-tier-usage.md)
+  * [Reduce I/O Latency for Database VMs](storage-vsan/database-io-latency.md)
   * [Replacement Drive Shows "Device is empty" and Won't Join the vSAN](storage-vsan/vsan-replacement-drive-device-empty.md)
   * [Scaling Down a vSAN (Removing Drives)](storage-vsan/scaling-down-a-vsan.md)
   * [Scaling Up a vSAN](storage-vsan/scaling-up-a-vsan.md)
