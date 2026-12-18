@@ -1,14 +1,16 @@
 ---
 title: Database Best Practices
 slug: database-best-practices
-description: Best practices for optimizing database performance on Microsoft Windows in VergeOS, covering backup location, defrag, Defender exclusions, core allocation, and VirtIO drivers.
+description: >-
+  Check virtual disk settings, memory, drivers, and scheduled tasks for Windows
+  database VMs. Protect SQL Server data during backups and migrations.
 author: VergeOS Documentation Team
-date: 2023-04-21T13:37:38.002Z
+date: 2026-12-18
 semantic_keywords:
-  - "database performance optimization Windows VM"
-  - "SQL Server best practices virtual environment"
-  - "disable defrag Defender fsync database VM"
-  - "core allocation NUMA memory database"
+  - Windows database VM performance
+  - SQL Server transaction log Strict Fsync
+  - SQL Server memory and VirtIO drivers
+  - Microsoft Defender antivirus exclusions
 use_cases:
   - optimize_database_vm_performance
   - configure_windows_for_database_workloads
@@ -16,72 +18,50 @@ use_cases:
   - allocate_cpu_memory_for_database_vm
 tags:
   - sql
-  - best practice
   - database
-  - db
+  - windows
+  - virtual-machines
 categories:
   - Best Practices
 editor: markdown
 dateCreated: 2022-09-01T17:00:25.460Z
 ---
 
-# Database Performance Best Practices on VergeOS
+# Database Best Practices for Windows VMs
 
-Running databases on VergeOS can deliver excellent performance when properly configured. Below are the recommended best practices for optimizing database performance, specifically for databases running on **Microsoft Windows** within the VergeOS environment.
+Use this checklist when you set up or migrate a Windows database VM.
 
----
+If queries or transactions already take too long, start with [Reduce I/O Latency for Database VMs](../storage-vsan/database-io-latency.md). It shows how to compare Windows disk latency with activity on the vSAN tier.
 
-## Key Adjustments for Optimizing Performance
+## Check the data and log disks
 
-- **Backup Location**: Always store database backups directly within VergeOS. This ensures faster read/write access and better overall performance for backup operations.
-
-- **Decrypt Databases Before Migration**: If your database is encrypted, it is recommended to **decrypt** the database before migrating it onto VergeOS. This prevents potential performance degradation during the initial transfer and ensures optimal operation within the environment.
-
-- **Disable Automatic Defragmentation**: The built-in Windows **automatic defrag job** should be disabled. Defragging on virtual disks can lead to performance issues, especially on SSDs or highly fragmented virtual environments like VergeOS.
-
-- **Disable Windows Defender**: Windows Defender, while useful for security, can significantly affect database performance due to real-time scanning. Disable Defender or, at the very least, **exclude** the following from being scanned:
-    - The path or drive where the **database files** are stored
-    - **Log files** and **transaction log drives**
-    
-- **Turn Off Non-Essential Windows Services**: Many Windows services are unnecessary for database performance and can consume valuable resources. Disable any non-essential services to free up CPU, RAM, and disk I/O for database operations.
-
-- **Core Overcommitment**: Avoid overcommitting CPU cores, especially if multiple database VMs are sharing the same physical CPU cores. Overcommitting can lead to resource contention, reducing performance for each VM.
-
-- **Disable Fsync on Log Drives**: For virtual disks used to store logs, consider disabling **Fsync**. This can improve I/O performance by reducing the frequency of forced data synchronization on log writes. You can do this by editing the specific virtual disk settings in VergeOS.
-
-    {% hint style="warning" %}
-    **Important**
-
-    Disabling Fsync can lead to data loss in case of a crash. Ensure this aligns with your database's tolerance for I/O performance versus reliability trade-offs.
-
-    {% endhint %}
-
-    
-
-- **Core Allocation Limits**: Limit the number of cores allocated to a database VM so that it does not exceed the **physical cores available on a single CPU socket**. Do not count hyperthreaded cores in this calculation.
-
-    **Example**: On a dual-socket system with 8 physical cores per socket (16 cores, 32 threads), limit the VM to use **8 cores** (1 physical socket), avoiding overcommitment across multiple sockets.
-
-- **Memory Allocation**: Ensure that the memory allocated to the database VM does not exceed the physical memory available in a single CPU socket. This ensures memory access is localized and reduces memory access latency.
-
----
-
-## Network and Storage Optimizations
-
-- **Use VirtIO Drivers**: For network performance, it is recommended to use **VirtIO network drivers** whenever possible. These drivers are optimized for performance in virtual environments and provide significantly better throughput compared to emulated drivers (e.g., e1000).
-
-    You can download the latest stable VirtIO drivers from the following link:
-    [Download VirtIO Drivers](https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso)
-
-- **Monitor Disk I/O**: Regularly monitor the disk I/O performance, especially on high-write activity volumes like log files or tempdb files, and consider allocating high-performance SSD or NVMe drives if required.
-
-By following these best practices, you can optimize the performance and reliability of your database systems running on VergeOS. If further fine-tuning is required, VergeOS supports additional features that can help monitor and improve VM performance in real-time.
-
----
-
-{% hint style="info" %}
-**Document Information**
-
-- Last Updated: 2024-08-29
-- vergeOS Version: 4.12.6
+{% hint style="warning" %}
+Leave **Strict Fsync** at **System Default** on data and transaction log disks unless VergeOS Support directs you to change it. Keep the database settings that protect committed transactions.
 {% endhint %}
+
+**Strict Fsync** controls how the vSAN handles metadata writes for a virtual disk (vDisk). **System Default** follows the vSAN configuration. If you select **Off**, the disk keeps that override even if the system default changes.
+
+1. On the VM dashboard, select **Drives**.
+2. Select the vDisk that contains the transaction log. Click **Edit**.
+3. Expand **Advanced** and check **Strict Fsync**. For a shared disk, check the setting on the primary disk.
+4. If you followed earlier advice to turn off **Strict Fsync** for log disks, select **System Default** and click **Submit**. If you are unsure why a disk has an override, check with your administrator or VergeOS Support before you change it.
+5. Repeat the check for the other log and data disks.
+
+See [Virtual Machine Drives](https://app.gitbook.com/s/pODKGSQETqL1gSqyxIq3/virtual-machines/vm-drives) for the available disk settings.
+
+## Size the VM for peak use
+
+- **CPU** — Check CPU use on the VM and its host during the busiest period. If several VMs compete for CPU time, test the database on a less busy host before you add virtual CPUs.
+- **Memory** — Leave enough RAM for Windows, backup software, and other processes. For SQL Server, review [`max server memory (MB)`](https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/server-memory-server-configuration-options). Some SQL Server components use memory outside this limit.
+- **Drivers** — Use VirtIO network drivers when the guest supports them. Before you update storage drivers, check [VirtIO-Win driver compatibility with SQL Server](../virtual-machines/virtio-win-mssql-compatibility.md).
+
+## Check scheduled tasks and antivirus scans
+
+If the slowdown occurs at the same time each day, compare it with the schedules for backups, virus scans, and [Windows drive optimization](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/defrag). If jobs overlap peak use, move one job to a quieter period and measure again.
+
+Keep antivirus protection enabled. Review [Microsoft's SQL Server antivirus guidance](https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/security/antivirus-and-sql-server) with your security team. Limit exclusions to the files, folders, and processes that apply to your installation.
+
+## Protect backups and encrypted databases
+
+- Keep a backup copy off site. Test a restore on a separate system before you migrate. For SQL Server, follow [Microsoft's backup and restore guidance](https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/back-up-and-restore-of-sql-server-databases).
+- Keep encryption enabled during migration. If you move a database that uses Transparent Data Encryption (TDE) to another SQL Server instance, [transfer the certificate and private key or configure the asymmetric key](https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/move-a-tde-protected-database-to-another-sql-server) before you restore the database.
