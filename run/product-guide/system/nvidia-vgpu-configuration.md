@@ -78,8 +78,7 @@ Before starting, ensure the following are in place:
 
 1.  Obtain the appropriate NVIDIA Linux-KVM driver for your GPU hardware. NVIDIA vGPU drivers can be downloaded from your NVIDIA licensing portal or by registering for an NVIDIA free evaluation: [**https://nvidia.com/en-us/data-center/resources/vgpu-evaluation**](https://nvidia.com/en-us/data-center/resources/vgpu-evaluation).
 
-**VergeOS supports bundle-version NVIDIA drivers**
-For a list of currently supported NVIDIA drivers, navigate to Resource Manager > Groups > New.  Set Type = **NVIDIA vGPU** and click the button to view compatible third-party drivers. Typically, you should use the most recent driver in this list that is compatible with your NVIDIA hardware. 
+**VergeOS supports bundle-version NVIDIA drivers.**  For a list of currently supported NVIDIA drivers, navigate to Resource Manager > Groups > New.  Set Type = **NVIDIA vGPU** and click the button to view compatible third-party drivers. Typically, you should use the most recent driver in this list that is compatible with your NVIDIA hardware. 
 
 2.  Upload the NVIDIA bundle driver to the VergeOS vSAN. See [**Uploading to the vSAN (Files)**](../storage/uploading-files-to-vsan.md) for upload instructions.
 
