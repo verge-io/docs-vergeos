@@ -83,7 +83,7 @@ Before starting, ensure the following are in place:
 2.  Upload the NVIDIA bundle driver to the VergeOS vSAN. See [**Uploading to the vSAN (Files)**](../storage/uploading-files-to-vsan.md) for upload instructions.
 
 {% hint style="info" %}
-The following instructions configure selected vGPU device(s) for virtual function passthrough by automatically creating necessary resource rules for each selected device and attaching the device(s) to a resource group. This creates a pool of virtual function devices that can be assigned to tenants and virtual machines to draw from. For more information about resource groups and resource rules, see:[Device Passthrough - Overview](device-pass-overview#resource-group).
+The following instructions configure selected vGPU device(s) for virtual function passthrough by automatically creating necessary resource rules for each selected device and attaching the device(s) to a resource group. This creates a pool of virtual function devices that can be assigned to tenants and virtual machines to draw from. For more information about resource groups and resource rules, see: [Device Passthrough - Overview](device-pass-overview#resource-group).
 {% endhint %}
 
 3. Navigate to the **Resource Manager Dashboard** (**Infrastructure** > **Resources** from the top menu) **-OR-** Navigate to a **specific node** where the NVIDIA hardware is installed (**Infrastructure** > **Nodes**).
