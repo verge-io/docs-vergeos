@@ -78,20 +78,13 @@ Before starting, ensure the following are in place:
 
 1.  Obtain the appropriate NVIDIA Linux-KVM driver for your GPU hardware. NVIDIA vGPU drivers can be downloaded from your NVIDIA licensing portal or by registering for an NVIDIA free evaluation: [**https://nvidia.com/en-us/data-center/resources/vgpu-evaluation**](https://nvidia.com/en-us/data-center/resources/vgpu-evaluation).
 
-
-{% hint style="info" %}
 **VergeOS supports bundle-version NVIDIA drivers**
-
-For a list of currently supported NVIDIA drivers, navigate to Resource Manager > Groups > New.  Set Type = **NVIDIA vGPU** and click the button to view compatible third-party drivers. Typically, you will want to use the most recent driver in this list that is compatible with your NVIDIA hardware. 
-
-{% endhint %}
+For a list of currently supported NVIDIA drivers, navigate to Resource Manager > Groups > New.  Set Type = **NVIDIA vGPU** and click the button to view compatible third-party drivers. Typically, you should use the most recent driver in this list that is compatible with your NVIDIA hardware. 
 
 2.  Upload the NVIDIA bundle driver to the VergeOS vSAN. See [**Uploading to the vSAN (Files)**](../storage/uploading-files-to-vsan.md) for upload instructions.
 
 {% hint style="info" %}
-
-The following instructions configure selected vGPU device(s) for virtual function passthrough by automatically creating necessary resource rules for each selected device and attaching the device(s) to a resource group. This creates a pool of virtual function devices that can be assigned to tenants and virtual machines to draw from. For more information about resource groups and resource rules, see:</strong> <a href="device-pass-overview.md#resource-group"><strong>Device Passthrough - Overview</strong></a></p></div>
-
+The following instructions configure selected vGPU device(s) for virtual function passthrough by automatically creating necessary resource rules for each selected device and attaching the device(s) to a resource group. This creates a pool of virtual function devices that can be assigned to tenants and virtual machines to draw from. For more information about resource groups and resource rules, see:[Device Passthrough - Overview](device-pass-overview#resource-group).
 {% endhint %}
 
 3. Navigate to the **Resource Manager Dashboard** (**Infrastructure** > **Resources** from the top menu) **-OR-** Navigate to a **specific node** where the NVIDIA hardware is installed (**Infrastructure** > **Nodes**).
@@ -111,13 +104,12 @@ The following instructions configure selected vGPU device(s) for virtual functio
 * **NVIDIA vGPU Profile**: set this to the vGPU type that you want this resource group to create
 
 {% hint style="info" %}
-**If the profile list is empty or only shows profiles for a different GPU model:** Skip this field for now and click **Submit** to save the resource group. Follow instructions below to [Reload Drivers](#reload-drivers) on at least one node, then return to the resource group (**Infrastructure** > **Resources** > **Groups** > double-click the group > **Edit**) to select the profile.
-
+**If the profile list is empty or does not contain profiles for your GPU model, follow these steps to reload the list.** Skip this field for now and click **Submit** to save the resource group. Follow the instructions below to [Reload Drivers](#reload-drivers) on at least one node.  If no driver was previously loaded or IOMMU is not yet enabled, you will also need to **reboot the associated node(s)** in [**Maintenance Mode**](../operations/maintenance-mode.md) before continuing. Then return to the resource group (**Infrastructure** > **Resources** > **Groups** > double-click the group > **Edit**) to select the profile.
 {% endhint %}
 
 * The **Driver** dropdown list will contain all NVIDIA vGPU drivers (.zip) found in the _Files_ section. The appropriate driver will need to be uploaded to the vSAN before it can be selected (Steps 1-2 above). Select the appropriate driver.
 * Click **Submit** to save the resource group. After the resource group is selected or a new one is created, a **Success** message should appear indicating resource rules were created for the device(s).
-* If no driver was previously loaded or IOMMU is not yet enabled, **reboot the associated node(s)** in [**Maintenance Mode**](../operations/maintenance-mode.md) before continuing.
+* If IOMMU is not yet enabled, **reboot the associated node(s)** in [**Maintenance Mode**](../operations/maintenance-mode.md) before continuing.
 * After the node(s) are rebooted, navigate to the NVIDIA vGPU resource group just created (Infrastructure > Resources > Groups > double-click the group).
 * Click **Edit** on the left menu.
 * Select **NVIDIA vGPU Profile**: Traditional or MIG (Tabs below provide associated instructions):
