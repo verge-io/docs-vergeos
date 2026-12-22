@@ -43,9 +43,19 @@ This guide explains how to import VMware virtual machines using VergeOS's VMware
 
 - Access to both VMware and VergeOS environments
 - VMware service configured and running in VergeOS
+- A data transport method selected for the VMware service: vDDK or VM proxy (see [Data Transport Method](#data-transport-method))
 - Sufficient storage space in VergeOS vSAN
 - Network connectivity between VMware and VergeOS environments
 - Appropriate permissions in both environments
+
+## Data Transport Method
+
+The VMware service copies disk data from VMware with one of two methods:
+
+- **vDDK**: Provides better performance. This is the preferred method when the vDDK is available for your environment.
+- **VM proxy** (VergeOS 27.1 and later): Moves data through small helper VMs on your ESXi hosts. Use this method when the vDDK is not available.
+
+The import steps below are the same for both methods. To choose and configure a method, see [VMware Data Transport Methods: vDDK and VM Proxy](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/backup-dr/vmware-data-transport-methods).
 
 ## Steps
 
@@ -105,7 +115,7 @@ Keeping MAC addresses unchanged (default setting) helps avoid network reconfigur
 - **Import Failure**:
   - Solution: Verify storage space and network connectivity
 - **Slow Transfer**:
-  - Solution: Check network bandwidth and consider using incremental backups
+  - Solution: Check network bandwidth and consider using incremental backups. Transfer speed also depends on the [data transport method](#data-transport-method)
 - **VM Won't Start**:
   - Solution: Ensure VMware tools are installed and verify hardware compatibility
 {% endhint %}
@@ -113,6 +123,7 @@ Keeping MAC addresses unchanged (default setting) helps avoid network reconfigur
 ## Additional Resources
 
 - [VMware Backup/DR Guide](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/backup-dr/vmwarebackupdrguide)
+- [VMware Data Transport Methods: vDDK and VM Proxy](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/backup-dr/vmware-data-transport-methods)
 - [Configuring VMware Service VM NIC IPv4 Settings](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/networking/vmware-service-vm-nic-ipv4-configuration)
 - [Viewing Import Jobs](view-import-jobs.md)
 - [Preferred Tier Usage](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/storage-vsan/preferred-tier-usage)

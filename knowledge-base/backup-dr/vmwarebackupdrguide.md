@@ -9,6 +9,7 @@ semantic_keywords:
   - CBT changed block tracking VMware DR
   - VMware service vSphere connection setup
   - VMware VM restore disaster recovery
+  - VMware service vDDK or VM proxy transport method
 use_cases:
   - configure_vmware_backup_service
   - create_vmware_backup_schedules
@@ -23,9 +24,8 @@ categories:
 editor: markdown
 dateCreated: 2022-08-31T17:20:02.684Z
 description: >-
-  Comprehensive guide for setting up VMware backup and disaster recovery in
-  VergeOS, including creating VMware services, configuring backup schedules, and
-  performing restores from vSphere environments.
+  Set up VMware backup and disaster recovery in VergeOS: create a VMware
+  service, choose a transport method, schedule backups, and restore VMs.
 tags:
   - vmware
   - backups
@@ -40,11 +40,19 @@ tags:
 
 The VergeOS VMware feature provides a direct interface with vSphere (storage independent) to run a backup agent for VMware virtual machines. The VergeOS agent initiates snapshots, with the ability to access both full and incremental backups for either a one-time import or ongoing backup and DR for vSphere environments.
 
+A VMware service can move virtual disk data with one of two transport methods:
+
+* **vDDK** - uses VMware's Virtual Disk Development Kit. This method provides better performance and is preferred when the vDDK is available for your environment.
+* **VM proxy** (VergeOS 27.1 and later) - uses small helper VMs on your ESXi hosts. Use this method when the vDDK is not available.
+
+The backup, scheduling, and restore procedures in this guide are the same for both methods. For more information, see [VMware Data Transport Methods: vDDK and VM Proxy](vmware-data-transport-methods.md).
+
 ***
 
 #### **Setting up VMware Backups - High-level Steps**
 
 * **Create a VMware Service** (This creates a direct connection to the vSphere environment.)
+* **Select a data transport method** (vDDK or VM proxy.)
 * **Create Schedule(s).**
 * **Assign Schedules to VMs** (different schedules can be assigned to different VMs.)
 
@@ -53,6 +61,15 @@ The VergeOS VMware feature provides a direct interface with vSphere (storage ind
 #### Creating a VMware Service
 
 The first step to creating a backup/import of VMware VMs to VergeOS is to create a VMware Service. The VMware service establishes a direct agent connection with vSphere; network access and admin login credentials to the vSphere environment is required.
+
+The required network access depends on the [data transport method](vmware-data-transport-methods.md):
+
+| Transport method | Required access from the VMware service |
+| --- | --- |
+| **vDDK** | TCP 443 to vCenter, and TCP 443 and 902 to each ESXi host |
+| **VM proxy** | TCP 443 to vCenter, and TCP 10809 between the service and the proxy VMs |
+
+<!-- VERIFY: with VM proxy, does the service still need TCP 443 and/or 902 to each ESXi host to download the VM config files (.vmx, .nvram)? -->
 
 ***
 
@@ -113,10 +130,12 @@ Once the service is  powered on, advanced vSphere settings can be changed, if de
 
 Click **Edit** on the left menu.
 
-* **Max Concurrent VM backups - the number of simultaneous VMware backups.  The default setting (4) is typically appropriate; however, this number can be increased to speed up backup processes from Vsphere systems with high CPU resources and adequate available bandwidth.  Conversely, this setting can be reduced for systems with lower CPU resources/lower available bandwidth.** &#x20;
+* **Backup data transport method** (VergeOS 27.1 and later) - the method used to move disk data for both backups and restores: _**vDDK**_ or _**VM proxy**_. _**VM proxy**_ requires additional settings; see [Configure the VM proxy](vmware-data-transport-methods.md#configure-the-vm-proxy).
+* **Max Concurrent VM backups - the number of simultaneous VMware backups.  The default setting (4) is typically appropriate; however, this number can be increased to speed up backup processes from Vsphere systems with high CPU resources and adequate available bandwidth.  Conversely, this setting can be reduced for systems with lower CPU resources/lower available bandwidth.** With the VM proxy method, this setting also controls the number of proxy VMs deployed on each ESXi host; see [Set the number of proxies](vmware-data-transport-methods.md#set-the-number-of-proxies).
 * **Name for the auto-created snapshot during backup - the name given to the temporary, VMware-created snapshot used during the backup operation.**
 * **Default VM backup schedule - defines the backup schedule to be assigned automatically to all new VMware VMs discovered by the service.  Initially, this is set to  --None-, which will set new VMs to use no Schedule (no backups) by default.  After Schedules are created, the default can be changed to assign a specific backup schedule to any newly detected VMs.**
 * **Automatically enable change tracking per VM - this setting will automatically turn on the VMware CBT (changed block tracking) feature for each VM included in differential and thin-provisioned backups. By default, this setting is enabled (Enabled is recommended).  If this setting is disabled, and CBT is not otherwise enabled on VMware,  a differential backup will default back to a full backup (backup logs will indicate this change.)**
+* **Verify backup with SHA-256** - records a checksum for each backup image, which can be used to verify the image during a restore. <!-- VERIFY: is this field new in 27.1, and does it apply to both transport methods? -->
 * **Backup storage tier - the VergeOS storage tier in which to store backup data.   By default, this is set to tier 4.**  _**Note: Changing this setting affects new Full Backups only.  (In other words: if a backup has already taken place to a different tier, differential backups will continue to be stored in that tier; the new setting will take effect as soon as another Full backup is performed.**_&#x20;
 
 When vSphere settings have been changed as needed, click **Submit.** &#x20;
@@ -312,7 +331,7 @@ VM is powered on in the VergeOS environment where files can be extracted to the 
 
 #### Restore systems to a VMware environment
 
-Individual VMs or entire VMware system backups can be pushed back to the VMware environment.&#x20;
+Individual VMs or entire VMware system backups can be pushed back to the VMware environment. The restore uses the service's selected [data transport method](vmware-data-transport-methods.md).
 
 ***
 
@@ -338,6 +357,9 @@ Note: Check Logs (at the bottom of the Dashboard page) for possible additional i
 **The built-in Diagnostics engine can assist in testing the network connection.  (VMware Services Dashboard -> View Service -> Diagnostics)**
 {% endhint %}
 
+* If the service connects to vSphere but backup jobs fail:
+  * **vDDK** - see [VMware Import Scans Succeed but File Downloads Fail](vmware-import-downloads-fail-server-refused.md).
+  * **VM proxy** - see [VM proxy troubleshooting](vmware-data-transport-methods.md#troubleshooting).
 * **Verify Login Credentials to vsphere**
   * Must be the correct username/password for a VSphere administrator account
 * **SSL Certificate**
@@ -368,6 +390,6 @@ The following strategies are recommended to mitigate potential risks posed by us
 {% hint style="info" %}
 **Document Information**
 
-* Last Updated: 2024-09-03
-* VergeOS Version: 4.12.6
+* Last Updated: 2026-12-21
+* VergeOS Version: 27.1
 {% endhint %}

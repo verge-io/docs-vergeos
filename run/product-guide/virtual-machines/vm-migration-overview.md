@@ -58,10 +58,13 @@ The following guide outlines various options available for importing existing wo
 
 A full backup of source virtual machines into VergeOS is performed using the VMware connector. Incremental backups are then performed to capture only the changes, leveraging VMware's Change Block Tracking (CBT) for efficient transfer. Once the incremental backup duration stabilizes, indicating minimal ongoing data churn, the system is considered ready for cutover with minimal downtime.
 
+The connector can move data with the vDDK, which provides better performance and is preferred when it is available for your environment, or with a VM proxy (VergeOS 27.1 and later), which does not need the vDDK. See [VMware Data Transport Methods: vDDK and VM Proxy](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/backup-dr/vmware-data-transport-methods).
+
 **Key Features:**
 
 * Live migration from running VMware environments
 * Incremental backup support leveraging VMware CBT
+* Choice of vDDK or VM proxy data transport
 * Batch import capabilities for multiple VMs
 * Hardware-independent data access
 * Minimal cutover downtime
@@ -69,6 +72,7 @@ A full backup of source virtual machines into VergeOS is performed using the VMw
 **Additional Resources:**
 
 * [VMware Backup DR Guide](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/backup-dr/vmwarebackupdrguide)
+* [VMware Data Transport Methods: vDDK and VM Proxy](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/backup-dr/vmware-data-transport-methods)
 * [Importing VMs from VMware Service Backup Jobs](import-from-vmware.md)
 
 #### [**Import from Uploaded File**](import-from-upload.md)

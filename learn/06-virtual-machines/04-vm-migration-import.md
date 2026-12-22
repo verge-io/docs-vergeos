@@ -66,6 +66,17 @@ The **VMware Connector** is the recommended method for production VMware environ
 5. **Run initial full backups**, then incremental backups capture only changed blocks via CBT.
 6. **Cut over** once incremental backup durations stabilize (indicating minimal data churn), then import VMs from the backup jobs.
 
+**Data transport methods:**
+
+Each VMware Service moves disk data with one of two methods. The backup, import, and restore workflow is the same for both.
+
+| Method | How it moves data | When to use it |
+| ------ | ----------------- | -------------- |
+| **vDDK** | Uses VMware's Virtual Disk Development Kit to transfer data directly with the ESXi hosts | Preferred when the vDDK is available for your environment; provides better performance |
+| **VM proxy** (VergeOS 27.1 and later) | Uses small helper VMs on the ESXi hosts | Use when the vDDK is not available. VMware no longer makes the vDDK readily available as a public download |
+
+For setup steps, see [VMware Data Transport Methods: vDDK and VM Proxy](https://app.gitbook.com/s/QZBMFpokMv2vWTIRbFzA/backup-dr/vmware-data-transport-methods).
+
 **Key capabilities:**
 
 - Live migration from running VMware environments -- source VMs stay operational during transfer
@@ -87,11 +98,15 @@ The **VMware Connector** is the recommended method for production VMware environ
 {% hint style="warning" %}
 **VMware Connector network requirements**
 
-The connector talks to vCenter over **port 443**, but disk data is pulled directly from the ESXi hosts over the NFC protocol on **port 902**. For migrations to succeed, VergeOS needs:
+The connector talks to vCenter over **port 443**. The path for disk data depends on the transport method. With **vDDK**, disk data is pulled directly from the ESXi hosts over the NFC protocol on **port 902**. With **VM proxy**, disk data moves between the VMware Service and the proxy VMs on **port 10809**.
+
+For migrations that use vDDK to succeed, VergeOS needs:
 
 - **Direct network access to each ESXi host** — not just to vCenter. The VMware Service reaches vCenter on 443 to enumerate inventory, then connects to the individual ESXi host holding each VM on 902 to transfer disk data.
 - **Port 443** open to vCenter (or the standalone ESXi host) and **port 902** open to every ESXi host.
 - **Matching MTU values** end-to-end. Mismatched MTUs (for example, jumbo frames enabled on one side but not the other) cause backups to stall, time out, or fail during data transfer. Confirm the MTU is consistent across VergeOS, the physical switches, and the ESXi vmkernel ports.
+
+For migrations that use VM proxy, VergeOS needs **port 443** open to vCenter (or the standalone ESXi host) and **port 10809** open between the VMware Service and the proxy VMs. Matching MTU values are also important on this path.
 {% endhint %}
 
 {% hint style="info" %}
@@ -296,7 +311,8 @@ Both migration paths are built into the platform — no separate appliance, no t
 | Slow disk performance              | Using IDE/SATA interface       | Install VirtIO drivers and switch to VirtIO-SCSI                                            |
 | EFI boot failure                   | Firmware type mismatch         | Ensure VM is set to UEFI if the source used EFI; check Secure Boot settings                 |
 | VMware Connector shows "Error"     | Connection or credential issue | Verify vCenter IP/DNS, **port 443** access, admin credentials, and SSL certificate settings                                                                        |
-| VMware import/backup fails or stalls during disk transfer | No direct access to the ESXi host(s) on port 902 | Ensure VergeOS has **direct network access to each ESXi host** (not just vCenter) over **port 902** (NFC), in addition to port 443 to vCenter                       |
+| VMware import/backup fails or stalls during disk transfer | vDDK method: no direct access to the ESXi host(s) on port 902 | Ensure VergeOS has **direct network access to each ESXi host** (not just vCenter) over **port 902** (NFC), in addition to port 443 to vCenter                       |
+| VMware import/backup reports that the proxy "did not answer NBD" | VM proxy method: the VMware Service cannot reach the proxy VM | Check the proxy address and port group, and open **port 10809** between the VMware Service and the proxy VMs |
 | VMware backups slow, time out, or drop | MTU mismatch between VergeOS and ESXi hosts | Match **MTU values** end-to-end (VergeOS, physical switches, and ESXi vmkernel ports); a jumbo-frame mismatch is a common cause                                     |
 
 ## Summary
