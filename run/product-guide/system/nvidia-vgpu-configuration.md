@@ -45,7 +45,7 @@ VergeOS now includes expanded NVIDIA feature support, providing increased flexib
 {% endhint %}
 
 {% hint style="success" %}
-**NVIDIA vGPU functionality requires NVIDIA's commercial vGPU licensing. This applies to both traditional vGPU and MIG‑backed vGPU configurations.**
+**NVIDIA vGPU functionality requires NVIDIA's commercial vGPU licensing. This applies to both traditional vGPU and MIG-backed vGPU configurations.**
 {% endhint %}
 
 ***
@@ -56,7 +56,7 @@ These are the high-level steps required for VergeOS NVIDIA vGPU configuration:
 
 * **Upload Driver** Upload the bundled NVIDIA driver to the VergeOS environment.
 * **Create a Resource Group** Generate a resource group based on selected physical GPU device(s), selecting a MIG or traditional vGPU profile. This creates a pool of assignable vGPU devices. Multiple resource groups can be created per physical device to provide a mix of different vGPU types for different use cases.
-* **Load Drivers** Each node should be placed into maintenance mode to load the NVIDIA driver. (Node reboot may be necessary if IOMMU has not been enabled yet and/or first-time driver load.)
+* **Load Drivers** Each node should be placed into maintenance mode to load the NVIDIA driver. (A node reboot is required if IOMMU has not been enabled yet or if this is the first time the NVIDIA driver is being loaded.)
 * **Add Devices to Individual VMs** Add a device to a VM, selecting the created resource group. This allows the VM to pull from the pool of available virtual GPU devices within the resource group.
 * **Share to Tenants** Share devices to individual tenants, allowing them to add the vGPU devices to their own VMs.
 
@@ -69,7 +69,8 @@ The following sections provide step-by-step instructions to enable and assign NV
 Before starting, ensure the following are in place:
 
 * **NVIDIA vGPU-capable GPU** installed in one or more VergeOS nodes (see [NVIDIA Supported GPUs](https://docs.nvidia.com/vgpu/gpus-supported-by-vgpu.html) )
-* **IOMMU / VT-d / SR-IOV enabled** in the host BIOS — if not yet enabled, plan for a node reboot during this process (follow proper [**Maintenance Mode**](../operations/maintenance-mode.md) procedures).
+* **IOMMU / VT-d / SR-IOV enabled** in the host BIOS
+* **Planned node reboots** — plan to reboot any node that is loading an NVIDIA driver for the first time or does not yet have IOMMU enabled (follow proper [**Maintenance Mode**](../operations/maintenance-mode.md) procedures).
 * **NVIDIA vGPU software license** — access to the [NVIDIA licensing portal](https://nvidia.com/en-us/data-center/resources/vgpu-evaluation) to obtain drivers
 * **VergeOS admin access** to the Resource Manager and node configuration
 * Familiarity with [**PCI Passthrough Risks and Precautions**](device-pass-overview.md#pci-passthrough-risksprecautions)
@@ -92,24 +93,26 @@ Before starting, ensure the following are in place:
 5. Click the **PCI DEVICES** card on the dashboard.
 6. **Select the desired NVIDIA physical device(s).** To easily locate the desired NVIDIA card(s), use the search bar to filter by name ("nvidia") or Type: Display controller.
 7. Click **Make Resource** on the left menu.
-8. **Select an existing vGPU resource group** OR **select *--New Group--* ** to attach the device.
+8. **Select an existing vGPU resource group** OR **select** ***--New Group--*** to attach the device.
 
 ***
 
 **Resource Group Fields**:
 
 * **Name**: label used to identify the resource group (i.e. device pool); use a descriptive name so that users are easily able to identify the type of virtual devices that will be available in this group.
-* **Type**: should be set to _**NVIDIA vGPU**_ (This field is auto-set if the resource group was initiated based on an NVIDIA device.)
+* **Type**: should be set to ***NVIDIA vGPU*** (This field is auto-set if the resource group was initiated based on an NVIDIA device.)
 * **Description**: optional field to provide more administrative text about the resource group
-* **Class**: select _**vGPU**_. This field is only used to apply an associated dashboard icon to the resource group, and does not affect functionality
+* **Class**: select ***vGPU***. This field is only used to apply an associated dashboard icon to the resource group, and does not affect functionality
 * The **Driver** dropdown list will contain all NVIDIA vGPU drivers (.zip) found in the _Files_ section. The appropriate driver must be uploaded to the vSAN before it can be selected (Steps 1-2 above). Select the appropriate driver.
 * **NVIDIA vGPU Profile**: Set this to the vGPU type that you want this resource group to create. (See tabs below for guidance on the selection of traditional and MIG profiles.)
 
     {% hint style="info" %}
     **If the profile list is empty or does not contain profiles for your GPU model, follow these steps to reload the list.** Click **Submit** to save the
     resource group. Follow the instructions below to [Reload Drivers](#reload-drivers) on at least one node.  If no driver was previously loaded or IOMMU is not yet enabled, you will
-    also need to **reboot the associated node(s)** in [**Maintenance Mode**] (../operations/maintenance-mode.md) before continuing. Then return to the resource group (**Infrastructure** >
+    also need to **reboot the associated node(s)** in [**Maintenance Mode**](../operations/maintenance-mode.md) before continuing. Then return to the resource group (**Infrastructure** >
     **Resources** > **Groups** > double-click the group > **Edit**) to select the profile.
+
+    If the list is still empty or incorrect, verify that a compatible NVIDIA driver is loaded on the node. See [Troubleshooting Tips](#troubleshooting-tips).
     {% endhint %}
   
 {% tabs %}
@@ -133,14 +136,14 @@ Starting in version 26.1.3, VergeOS supports heterogeneous vGPU profiles. This e
 {% hint style="info" %}
 **Example: Using Heterogeneous Profiles**
 
-* **Physical device**: The NVIDIA L40S provides **48 GB of framebuffer memory**
+* **Physical device**: The NVIDIA L40S provides **48 GB of framebuffer memory**
 * **Multiple profile types** are implemented for the device:
-  * **L40S-24C:** One compute‑optimized vGPU instance using 24 GB
-  * **L40S-12Q:** One graphics‑optimized vGPU instance using 12 GB
-  * **L40S-4C:** Three lightweight compute vGPU instances using 4 GB each (12GB total)
+  * **L40S-24C:** One compute-optimized vGPU instance using 24 GB
+  * **L40S-12Q:** One graphics-optimized vGPU instance using 12 GB
+  * **L40S-4C:** Three lightweight compute vGPU instances using 4 GB each (12GB total)
   * A separate resource group (device pool) is created for each profile type.
   * Together, these heterogeneous profiles allocate the entire framebuffer while **supporting multiple workload types** (compute, graphics, inference workloads) on the same physical GPU.
-* **Remaining capacity**: This configuration uses the **entire 48 GB framebuffer**, leaving **no remaining capacity** for additional vGPU profiles.
+* **Remaining capacity**: This configuration uses the **entire 48 GB framebuffer**, leaving **no remaining capacity** for additional vGPU profiles.
 {% endhint %}
 {% endtab %}
 
@@ -164,12 +167,12 @@ Starting in version 26.1.3, VergeOS supports heterogeneous vGPU profiles. This e
 {% hint style="info" %}
 **Example: MIG instance further divided into virtual instances**
 
-* **Physical device**: The RTX Pro 6000 Blackwell DC provides 96 GB of framebuffer memory
+* **Physical device**: The RTX Pro 6000 Blackwell DC provides 96 GB of framebuffer memory
 
 <img src="../../.gitbook/assets/mig-vgpu-light.png" alt="MIG-vGPU" data-size="original">
 
-* **MIG profile added**: Selecting the profile _NVIDIA RTX Pro 6000 Blackwell DC‑2‑12Q‑MIG (2g.48gb+gfx)_ and specifying _MIG GPU Instances_:1 creates one MIG slice with 48 GB of dedicated framebuffer. This MIG slice supports **four vGPU instances**, each using **12 GB** (the “12Q” profile)
-* **Remaining capacity**: After allocating this 48 GB MIG slice, **48 GB of framebuffer** remains available for additional MIG profiles
+* **MIG profile added**: Selecting the profile _NVIDIA RTX Pro 6000 Blackwell DC-2-12Q-MIG (2g.48gb+gfx)_ and specifying _MIG GPU Instances_:1 creates one MIG slice with 48 GB of dedicated framebuffer. This MIG slice supports **four vGPU instances**, each using **12 GB** (the “12Q” profile)
+* **Remaining capacity**: After allocating this 48 GB MIG slice, **48 GB of framebuffer** remains available for additional MIG profiles
 * One or more additional resource groups can be created to utilize the remaining capacity with different MIG profile types.
 {% endhint %}
 {% endtab %}
@@ -180,16 +183,16 @@ Starting in version 26.1.3, VergeOS supports heterogeneous vGPU profiles. This e
 The following guest driver settings apply to both Traditional and MIG vGPU configurations.
 
 * **Driver ISO**: Use the **Make Guest Driver ISO** option to automatically create a guest driver installer for your VMs. If you have already created guest drivers, select the ISO in the next step.
-* The **Driver ISO** file specifies an ISO file that can be attached to consuming VMs, providing a convenient way to access client drivers for installation within the guest operating system. (Select the _**Attach Guest Drivers**_ option when attaching the device to a VM or tenant.)
+* The **Driver ISO** file specifies an ISO file that can be attached to consuming VMs, providing a convenient way to access client drivers for installation within the guest operating system. (Select the ***Attach Guest Drivers*** option when attaching the device to a VM or tenant.)
 
 {% hint style="info" %}
 If you selected the **Make Guest Driver ISO** option, leave the Driver ISO field set to ***-- None --***; the system will automatically create the ISO file (based on the bundle driver selected) for installing client drivers to VMs.
 {% endhint %}
 
 * Click **Submit** to save a new resource group. After the resource group is selected or a new one created, a **Success** message should appear indicating resource rules were created for the device(s).
-* If IOMMU is not yet enabled, **reboot the associated node(s)** in [**Maintenance Mode**](../operations/maintenance-mode.md) before continuing.  After the node(s) are rebooted, navigate to the NVIDIA vGPU resource group just created (Infrastructure > Resources > Groups > double-click the group).
+* If IOMMU is not yet enabled or no NVIDIA driver was previously loaded, **reboot the associated node(s)** in [**Maintenance Mode**](../operations/maintenance-mode.md) before continuing.  After the node(s) are rebooted, navigate to the NVIDIA vGPU resource group just created (Infrastructure > Resources > Groups > double-click the group).
 * Click **Edit** on the left menu.
-* Select **NVIDIA vGPU Profile**: Traditional or MIG (Tabs below provide associated instructions):
+* Select **NVIDIA vGPU Profile**: Traditional or MIG. (See the tabs above for associated instructions.)
 
 ***
 
@@ -215,7 +218,7 @@ You can also attach devices to a VM via Resource Manager; this method allows you
 ### Device Entry Form Fields
 
 * **Name**: **provide a name** to identify the type of vGPU/profile **-OR-** leave blank to allow the system to auto-generate a name for the instance.
-* **Type**: select _**NVIDIA vGPU**_.
+* **Type**: select ***NVIDIA vGPU***.
 * **Description** (optional): additional text can be entered here for administrative purposes.
 * **Resource Group**: select the appropriate NVIDIA vGPU resource group from the dropdown list. (The resource group list will display the number of devices in the group that are currently available.)
 * **Count**: indicate the number of vGPU devices to attach to the VM. (This option is only available when device entry is accessed via Resource Manager.)
@@ -232,7 +235,9 @@ You can also attach devices to a VM via Resource Manager; this method allows you
 6. **Install required NVIDIA guest driver(s)**; required drivers will vary depending on specific GPU model and guest OS version. If the option was selected to attach guest drivers, a CD-ROM drive will be available containing necessary NVIDIA drivers for install.
 7.  Consult NVIDIA documentation for client vGPU licensing requirements/instructions.
 
-    <div data-gb-custom-block data-tag="hint" data-style="success" class="hint hint-success"><p><strong>NVIDIA client licensing may involve generating a client config token on the NVIDIA licensing server that will need to be downloaded into the VM guest, followed by a VM reboot.</strong></p></div>
+    {% hint style="success" %}
+    **NVIDIA client licensing may involve generating a client config token on the NVIDIA licensing server that will need to be downloaded into the VM guest, followed by a VM reboot.**
+    {% endhint %}
 8. **Verify the vGPU is detected** — once guest drivers are installed and the VM is rebooted, run `nvidia-smi` inside the VM to confirm the virtual GPU is recognized and operational.
 
 ## Share an NVIDIA vGPU to a Tenant
@@ -256,4 +261,8 @@ NVIDIA vGPU devices can be passed to a tenant for the tenant to pass to its own 
 
 * **Reload Drivers**: Any change to a resource group requires a driver reload. Follow reload prompts at the top of the node dashboard to place the node into **Maintenance Mode** and reload drivers. Monitor node logs to verify the driver successfully loaded before disabling maintenance mode. Repeat driver reload for each applicable node. 
   
-* **NVIDIA SMI (System Management Interface)**: This is a powerful NVIDIA tool for troubleshooting configurations accessible from the VergeOS UI. Access **Node Diagnostics**, select **Query: **_**NVIDIA SMI**_ and the desired command to provide summary or detailed query information about your configured NVIDIA vGPU devices.
+* **NVIDIA SMI (System Management Interface)**: This is a powerful NVIDIA tool for troubleshooting configurations accessible from the VergeOS UI. Access **Node Diagnostics**, select **Query:** ***NVIDIA SMI*** and the desired command to provide summary or detailed query information about your configured NVIDIA vGPU devices.
+
+* **Empty or Incorrect vGPU Profile List**: Verify that a compatible NVIDIA driver is loaded on the node. From **Node Diagnostics**, run an ***NVIDIA SMI*** query and check the response:
+  * **Command not found**: no NVIDIA vGPU driver is loaded on the node. Verify that the correct driver is selected in the resource group, then [reload drivers](#reload-drivers).
+  * **"NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver."**: a message such as this may indicate that the driver is incompatible with the installed GPU hardware. Upload a driver that supports your GPU model, select it in the resource group, then [reload drivers](#reload-drivers).
