@@ -79,21 +79,21 @@ Before starting, ensure the following are in place:
 
 1.  Obtain the appropriate NVIDIA Linux-KVM driver for your GPU hardware. NVIDIA vGPU drivers can be downloaded from your NVIDIA licensing portal or by registering for an NVIDIA free evaluation: [**https://nvidia.com/en-us/data-center/resources/vgpu-evaluation**](https://nvidia.com/en-us/data-center/resources/vgpu-evaluation).
 
-   **VergeOS supports bundle-version NVIDIA drivers.**  For a list of currently supported NVIDIA drivers, navigate to Resource Manager > Groups > New.  Set Type = **NVIDIA vGPU** and 
-   click the button to view compatible third-party drivers. Typically, you should use the most recent driver in this list that is compatible with your NVIDIA hardware. 
+    **VergeOS supports bundle-version NVIDIA drivers.**  For a list of currently supported NVIDIA drivers, navigate to Resource Manager > Groups > New.  Set Type = **NVIDIA vGPU** and 
+    click the button to view compatible third-party drivers. Typically, you should use the most recent driver in this list that is compatible with your NVIDIA hardware. 
 
 2.  Upload the NVIDIA bundle driver to the VergeOS vSAN. See [**Uploading to the vSAN (Files)**](../storage/uploading-files-to-vsan.md) for upload instructions.
 
     {% hint style="info" %}
-    The following instructions configure selected vGPU device(s) for virtual function passthrough by   automatically creating necessary resource rules for each selected device and
-    attaching the device(s) to a resource group. This creates a pool of virtual function devices that can be assigned to tenants and virtual machines to draw from. For more information        about resource groups and resource rules, see: [Device Passthrough - Overview](device-pass-overview.md#resource-group).
+    The following instructions configure selected vGPU device(s) for virtual function passthrough by automatically creating necessary resource rules for each selected device and
+    attaching the device(s) to a resource group. This creates a pool of virtual function devices that can be assigned to tenants and virtual machines to draw from. For more information about resource groups and resource rules, see: [Device Passthrough - Overview](device-pass-overview.md#resource-groups).
     {% endhint %}
 
-4. Navigate to the **Resource Manager Dashboard** (**Infrastructure** > **Resources** from the top menu) **-OR-** Navigate to a **specific node** where the NVIDIA hardware is installed (**Infrastructure** > **Nodes**).
-5. Click the **PCI DEVICES** card on the dashboard.
-6. **Select the desired NVIDIA physical device(s).** To easily locate the desired NVIDIA card(s), use the search bar to filter by name ("nvidia") or Type: Display controller.
-7. Click **Make Resource** on the left menu.
-8. **Select an existing vGPU resource group** OR **select** ***--New Group--*** to attach the device.
+3. Navigate to the **Resource Manager Dashboard** (**Infrastructure** > **Resources** from the top menu) **-OR-** Navigate to a **specific node** where the NVIDIA hardware is installed (**Infrastructure** > **Nodes**).
+4. Click the **PCI DEVICES** card on the dashboard.
+5. **Select the desired NVIDIA physical device(s).** To easily locate the desired NVIDIA card(s), use the search bar to filter by name ("nvidia") or Type: Display controller.
+6. Click **Make Resource** on the left menu.
+7. **Select an existing vGPU resource group** OR **select** ***--New Group--*** to attach the device.
 
 ***
 
@@ -190,15 +190,19 @@ If you selected the **Make Guest Driver ISO** option, leave the Driver ISO field
 {% endhint %}
 
 * Click **Submit** to save a new resource group. After the resource group is selected or a new one created, a **Success** message should appear indicating resource rules were created for the device(s).
-* If IOMMU is not yet enabled or no NVIDIA driver was previously loaded, **reboot the associated node(s)** in [**Maintenance Mode**](../operations/maintenance-mode.md) before continuing.  After the node(s) are rebooted, navigate to the NVIDIA vGPU resource group just created (Infrastructure > Resources > Groups > double-click the group).
-* Click **Edit** on the left menu.
-* Select **NVIDIA vGPU Profile**: Traditional or MIG. (See the tabs above for associated instructions.)
+* **If IOMMU is not yet enabled or no NVIDIA driver was previously loaded** complete these steps before continuing:
+  1. **Reboot the associated node(s)** in [**Maintenance Mode**](../operations/maintenance-mode.md).
+  2. After the node(s) are rebooted, navigate to the NVIDIA vGPU resource group just created (**Infrastructure** > **Resources** > **Groups** > double-click the group).
+  3. Click **Edit** on the left menu.
+  4. Select the **NVIDIA vGPU Profile**: Traditional or MIG. (See the tabs above for associated instructions.)
+  5. Click **Submit** to save the change.
 
 ***
 
 ## Reload Drivers
 
 * When resource group configuration is complete and has been submitted, place the node into [**Maintenance Mode**](../operations/maintenance-mode.md) and click **Reload Drivers**.
+* If this is the first time the node is loading an NVIDIA driver, or IOMMU was not previously enabled, **reboot the node** while it is still in Maintenance Mode, unless you already rebooted it in the previous section.
 * Monitor the Node Dashboard logs (bottom of page) to **verify the driver is successfully installed** before disabling maintenance mode.
 
 {% hint style="success" %}
@@ -228,7 +232,7 @@ You can also attach devices to a VM via Resource Manager; this method allows you
 * **Advanced NVIDIA settings; consult NVIDIA documentation for information on the following options:**
   * **Enable Unified Memory**
   * **Enable NVIDIA CUDA Toolkit Debuggers**
-  * **Enable NVIDIA CUDA Toolkit Profiles**
+  * **Enable NVIDIA CUDA Toolkit Profilers**
 
 4. When fields are completed, click **Submit** to complete adding the new device.
 5. The VM will need a **restart** in order to attach the device. From the VM dashboard, click the _Restart_ link on the message that appears at the top of the dashboard, or click **Restart** on the left menu.
@@ -264,5 +268,5 @@ NVIDIA vGPU devices can be passed to a tenant for the tenant to pass to its own 
 * **NVIDIA SMI (System Management Interface)**: This is a powerful NVIDIA tool for troubleshooting configurations accessible from the VergeOS UI. Access **Node Diagnostics**, select **Query:** ***NVIDIA SMI*** and the desired command to provide summary or detailed query information about your configured NVIDIA vGPU devices.
 
 * **Empty or Incorrect vGPU Profile List**: Verify that a compatible NVIDIA driver is loaded on the node. From **Node Diagnostics**, run an ***NVIDIA SMI*** query and check the response:
-  * **Command not found**: no NVIDIA vGPU driver is loaded on the node. Verify that the correct driver is selected in the resource group, then [reload drivers](#reload-drivers).
+  * **Command not found**: no NVIDIA vGPU driver is loaded on the node. Verify that the correct driver is selected in the resource group, then [reload drivers](#reload-drivers). If this is the first time the node is loading an NVIDIA driver, a node reboot is also required.
   * **"NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver."**: a message such as this may indicate that the driver is incompatible with the installed GPU hardware. Upload a driver that supports your GPU model, select it in the resource group, then [reload drivers](#reload-drivers).
