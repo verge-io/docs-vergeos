@@ -85,15 +85,15 @@ Before starting, ensure the following are in place:
 2.  Upload the NVIDIA bundle driver to the VergeOS vSAN. See [**Uploading to the vSAN (Files)**](../storage/uploading-files-to-vsan.md) for upload instructions.
 
     {% hint style="info" %}
-    The following instructions configure selected vGPU device(s) for virtual function passthrough by automatically creating necessary resource rules for each selected device and
-    attaching the device(s) to a resource group. This creates a pool of virtual function devices that can be assigned to tenants and virtual machines to draw from. For more information about resource groups and resource rules, see: [Device Passthrough - Overview](device-pass-overview.md#resource-groups).
+    The following instructions configure selected vGPU device(s) for virtual function passthrough by automatically creating necessary resource rules for each selected device and attaching the device(s) to a resource group. This creates a pool of virtual
+    function devices that can be assigned to tenants and virtual machines to draw from. For more information about resource groups and resource rules, see: [Device Passthrough - Overview](device-pass-overview.md#resource-groups).
     {% endhint %}
 
-3. Navigate to the **Resource Manager Dashboard** (**Infrastructure** > **Resources** from the top menu) **-OR-** Navigate to a **specific node** where the NVIDIA hardware is installed (**Infrastructure** > **Nodes**).
-4. Click the **PCI DEVICES** card on the dashboard.
-5. **Select the desired NVIDIA physical device(s).** To easily locate the desired NVIDIA card(s), use the search bar to filter by name ("nvidia") or Type: Display controller.
-6. Click **Make Resource** on the left menu.
-7. **Select an existing vGPU resource group** OR **select** ***--New Group--*** to attach the device.
+4. Navigate to the **Resource Manager Dashboard** (**Infrastructure** > **Resources** from the top menu) **-OR-** Navigate to a **specific node** where the NVIDIA hardware is installed (**Infrastructure** > **Nodes**).
+5. Click the **PCI DEVICES** card on the dashboard.
+6. **Select the desired NVIDIA physical device(s).** To easily locate the desired NVIDIA card(s), use the search bar to filter by name ("nvidia") or Type: Display controller.
+7. Click **Make Resource** on the left menu.
+8. **Select an existing vGPU resource group** OR **select** ***--New Group--*** to attach the device.
 
 ***
 
@@ -108,11 +108,11 @@ Before starting, ensure the following are in place:
 
     {% hint style="info" %}
     **If the profile list is empty or does not contain profiles for your GPU model, follow these steps to reload the list.** Click **Submit** to save the
-    resource group. Follow the instructions below to [Reload Drivers](#reload-drivers) on at least one node.  If no driver was previously loaded or IOMMU is not yet enabled, you will
-    also need to **reboot the associated node(s)** in [**Maintenance Mode**](../operations/maintenance-mode.md) before continuing. Then return to the resource group (**Infrastructure** >
-    **Resources** > **Groups** > double-click the group > **Edit**) to select the profile.
-
-    If the list is still empty or incorrect, verify that a compatible NVIDIA driver is loaded on the node. See [Troubleshooting Tips](#troubleshooting-tips).
+    resource group. Follow the instructions below to [Reload Drivers](#reload-drivers) on at least one node.  If no driver was previously loaded or IOMMU
+    is not yet enabled, you will also need to **reboot the associated node(s)** in [**Maintenance Mode**](../operations/maintenance-mode.md) before
+    continuing. Then return to the resource group (**Infrastructure** > **Resources** > **Groups** > double-click the group > **Edit**) to select the
+    profile. If the list is still empty or incorrect, verify that a compatible NVIDIA driver is loaded on the node.
+    See [Troubleshooting Tips](#troubleshooting-tips).
     {% endhint %}
   
 {% tabs %}
